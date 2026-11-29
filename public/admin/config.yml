@@ -167,6 +167,14 @@ collections:
         widget: string
         i18n: true
         hint: Lo que se lee en la ficha, por ejemplo «Castellgalí, Bages».
+      - name: url
+        label: Web
+        widget: string
+        required: false
+        pattern: ['^https?://', 'Tiene que empezar por https://']
+        hint: >-
+          Opcional. La dirección completa, con https://. Si la pones, al pulsar la
+          ficha se abre la web de la entidad.
       - name: logo
         label: Logo
         widget: image

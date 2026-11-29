@@ -61,6 +61,8 @@ const partners = defineCollection({
       name: z.string(),
       /* Si hay logo, se ve el logo; si no, el círculo de color con las iniciales. */
       logo: vacio(image().optional()),
+      /* La web de la entidad. Si está, toda la ficha enlaza a ella. */
+      url: vacio(z.url().optional()),
       color: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Usa un color en formato #rrggbb'),
       /* Iniciales que se ven dentro del círculo mientras no haya logo. */
       initials: z.string().min(1).max(3),

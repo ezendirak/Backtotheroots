@@ -153,7 +153,7 @@ que genera la forma de §7: `es` con todo y obligatorio, `ca`/`en` opcionales y 
 
 Campos mínimos por colección:
 
-- **partners**: `name`, `place`, `logo?`, `color`,
+- **partners**: `name`, `place`, `logo?`, `url?`, `color`,
   `initials`, `description` (por idioma)
 - **projects**: `title`, `theme[]`, `youtubeId`, `description` (por idioma), `date`, `stats[]?`
 - **opportunities**: `title`, `dates`, `status` (abierta/cerrada), `pdf?`, `body`
@@ -174,6 +174,9 @@ Campos mínimos por colección:
 - Con **logo** subido se ve el logo, en una caja de altura fija para que fichas con logos
   apaisados, verticales o cuadrados alineen igual. Sin logo, el círculo con el `color` y las
   `initials` de la entidad. Los colores solo tienen que distinguirse entre sí.
+- Con **web** (`url`), toda la ficha es clicable y abre la web en otra pestaña. El
+  enlace va en el nombre y se estira sobre la tarjeta con `::after`, para que teclado y
+  lectores de pantalla lo lean como un enlace con el nombre de la entidad.
 - La última ficha invita a sumarse y lleva a contacto.
 - Datos leídos de la colección `partners`. **Nada hardcodeado.**
 

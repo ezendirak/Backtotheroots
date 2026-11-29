@@ -9,6 +9,9 @@ import { localize } from '../lib/content';
  * rejilla de HTML. Si la entidad tiene logo subido, se ve el logo; si no, el
  * círculo con su color y sus iniciales. Añadir una entidad es crear su ficha
  * en el panel («Colaboradores»): aparece aquí sola, en los tres idiomas.
+ *
+ * Con web, toda la ficha es clicable: el enlace va en el nombre (así lo leen
+ * bien teclado y lectores de pantalla) y se estira por encima de la ficha.
  */
 interface Props {
   partners: CollectionEntry<'partners'>[];
@@ -23,7 +26,7 @@ const fichas = partners.map((p) => ({ id: p.id, ...localize(p.data, lang) }));
 <ul class="partners" aria-label={texts.label}>
   {
     fichas.map((partner) => (
-      <li class="partner">
+      <li class={partner.url ? 'partner partner--link' : 'partner'}>
         {partner.logo ? (
           <div class="partner__logo">
             <Image src={partner.logo} alt={`Logo de ${partner.name}`} height={64} densities={[1, 2]} />
@@ -33,7 +36,18 @@ const fichas = partners.map((p) => ({ id: p.id, ...localize(p.data, lang) }));
             {partner.initials}
           </div>
         )}
-        <h3>{partner.name}</h3>
+        <h3>
+          {partner.url ? (
+            <a class="partner__link" href={partner.url} target="_blank" rel="noopener">
+              {partner.name}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" />
+              </svg>
+            </a>
+          ) : (
+            partner.name
+          )}
+        </h3>
         <span class="partner__place">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
             <path d="M12 21s-7-6.3-7-11a7 7 0 0114 0c0 4.7-7 11-7 11z" />
@@ -77,6 +91,42 @@ const fichas = partners.map((p) => ({ id: p.id, ...localize(p.data, lang) }));
     font-size: 1.2rem;
     color: var(--forest-950);
     margin-top: 16px;
+  }
+
+  /* Ficha clicable: el enlace del nombre cubre toda la tarjeta. */
+  .partner--link {
+    position: relative;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s var(--ease),
+      border-color 0.25s var(--ease);
+  }
+  .partner__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .partner__link svg {
+    color: var(--moss-700);
+    flex: 0 0 auto;
+  }
+  .partner__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+  .partner--link:hover {
+    transform: translateY(-3px);
+    border-color: var(--moss-400);
+    box-shadow: 0 14px 30px -18px rgba(22, 33, 26, 0.35);
+  }
+  .partner__link:focus-visible {
+    outline: none;
+  }
+  .partner__link:focus-visible::after {
+    outline: 3px solid var(--moss-600);
+    outline-offset: 3px;
   }
   .partner p {
     color: var(--muted);
