@@ -19,7 +19,7 @@ const t = useTranslations(lang);
 <section class="pagehero">
   <div class="pagehero__bg">
     {/* Decorativa: el texto encima ya cuenta de qué va la página. */}
-    <Image src={image} alt="" widths={[720, 1200, 1800]} sizes="100vw" loading="eager" />
+    <Image src={image} alt="" widths={[720, 1200, 1800]} sizes="100vw" loading="eager" fetchpriority="high" />
   </div>
   <div class="wrap pagehero__inner">
     <div class="crumb">

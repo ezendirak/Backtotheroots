@@ -16,4 +16,10 @@ export default defineConfig({
   redirects: {
     '/': '/es/',
   },
+
+  // El CSS va dentro de cada página en vez de en ficheros aparte: son pocos KB
+  // y así no bloquea la primera pintura esperando otra petición (Lighthouse).
+  build: {
+    inlineStylesheets: 'always',
+  },
 });

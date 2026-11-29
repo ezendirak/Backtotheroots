@@ -95,19 +95,25 @@ const image = new URL(ogImage ?? '/assets/img/logo-icon.png', Astro.site);
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
-      /* Aparición de los bloques al entrar en pantalla. */
+      /* Aparición de los bloques al entrar en pantalla. Solo se ocultan los que
+         están por debajo de lo visible: lo de arriba ya se ha pintado y no se
+         toca, y sin JavaScript no se oculta nada. */
       const observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
-            entry.target.classList.add('in');
+            entry.target.classList.remove('pending');
             observer.unobserve(entry.target);
           }
         },
         { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
       );
 
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+      document.querySelectorAll('.reveal').forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
+        el.classList.add('pending');
+        observer.observe(el);
+      });
     </script>
   </body>
 </html>
