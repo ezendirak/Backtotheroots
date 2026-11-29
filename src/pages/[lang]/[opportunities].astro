@@ -88,8 +88,13 @@ const FACT_ICONS = [
                 </div>
               )}
 
-              {opportunity.findLabel && <p class="opp__find">{opportunity.findLabel}</p>}
-              {opportunity.findText && <p class="opp__findtext">{opportunity.findText}</p>}
+              {/* El rótulo solo tiene sentido si hay texto debajo. */}
+              {opportunity.findText && (
+                <>
+                  {opportunity.findLabel && <p class="opp__find">{opportunity.findLabel}</p>}
+                  <p class="opp__findtext">{opportunity.findText}</p>
+                </>
+              )}
 
               <div class="opp__cta">
                 {opportunity.signupUrl && (
