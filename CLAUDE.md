@@ -5,8 +5,8 @@ Este fichero es la fuente de verdad sobre decisiones tomadas. Si algo aquí choc
 una intuición tuya, gana este fichero; si crees que este fichero se equivoca, dilo
 antes de escribir código.
 
-> Revisión 5 — 5 de agosto de 2026. Cambios de la revisión 2 en §12, los de la 3 en §13,
-> los de la 4 en §15, los de la 5 en §16.
+> Revisión 6 — 29 de noviembre de 2026. Cambios de la revisión 2 en §12, los de la 3 en §13,
+> los de la 4 en §15, los de la 5 en §16, los de la 6 en §17.
 
 ---
 
@@ -463,7 +463,7 @@ bloquea el cierre de la fase 5.
 | Enlaces de los posts de Instagram + sus imágenes | Colección `gallery`. Hoy las 4 figuras apuntan al perfil, no a publicaciones, y reutilizan fotos de la propia web | Pendiente |
 | Biografía de Gisela Saló | Colección `team`. Hoy dice "Biografía en camino" | Pendiente |
 | PDF del PIF | `/colabora`. Hoy el botón "Descargar PIF" es un `mailto:`, no un PDF | Pendiente, a futuro |
-| Correo de la ONG en el dominio nuevo | Sustituir `info@backtotheroots-ngo.com`, que es de un proveedor que desaparece y nunca se usó. Aparece en `config/site.json`, en el `EMAIL` hardcodeado de `Footer.astro` y en el mensaje de error de `pages/contact.json` en los 3 idiomas | Pendiente: Google for Nonprofits validando la entidad |
+| Correo de la ONG en el dominio nuevo | `info@backtotheroots.cat` con Google Workspace for Nonprofits | **Hecho** (29 nov 2026). Falta comprobar SPF, DKIM y DMARC (§16) |
 | Access key de Web3Forms | Formulario de contacto. Se genera en web3forms.com con el email de la ONG y llega por correo. **Va después del buzón**, o la key queda atada a una dirección provisional | Pendiente |
 | Logos de las entidades colaboradoras | Sustituir los círculos de color del mapa | A futuro |
 | Traducción de los títulos y descripciones SEO | `pages/*.json`, campo `seo`. Solo existen en castellano; las versiones CA y EN caen al castellano y eso les resta posicionamiento | Pendiente |
@@ -719,3 +719,27 @@ Escritos al abrir la fase 5, con el dominio propio ya sirviendo en producción.
   de esperar a la ONG como pedía §10. Queda como excepción anotada, no como precedente.
 
 ---
+
+## 17. Cambios de la revisión 6 (29 de noviembre de 2026)
+
+Escritos al retomar el proyecto tras casi cuatro meses parado, con la ONG ya editando
+desde el panel.
+
+- **La web estuvo dos meses sin publicarse y nadie se enteró.** El 2 de octubre una
+  editora vació «Orden en la portada» en «Reaction»; Decap guardó `"homeOrder": ""`, Zod
+  esperaba un número y **cada build posterior falló**. El panel seguía diciendo «guardado»,
+  así que la ONG creía publicadas cosas que no lo estaban. Dos lecciones:
+  - Los campos numéricos se declaran con `numero(...)` en `content.config.ts`, que trata
+    `""` como campo sin rellenar. **Todo `widget: number` nuevo tiene que usarlo.**
+  - Un build roto no avisa a nadie por defecto. Hay que activar en Cloudflare la
+    notificación por email de deploys fallidos, dirigida a `info@backtotheroots.cat`.
+- **El token de GitHub de DecapBridge caducó** sin que nadie lo notara. Mientras está
+  caducado el panel no guarda. Se renueva en GitHub (fine-grained, solo este repositorio,
+  Contents lectura y escritura) y se pega en la ficha del sitio en DecapBridge. **Anotar
+  aquí la fecha de caducidad del token vigente:** _pendiente_.
+- **El pie leía correo y redes escritos a mano** (un TODO de la fase 2 que nunca se cerró),
+  así que cambiar el correo en Ajustes no llegaba al pie. Ahora `Footer.astro` lee de
+  `config/site.json`, como el resto de páginas. Cumple la regla de oro de §3.
+- **Correo nuevo, `info@backtotheroots.cat`**, ya en contenido y pie. La ONG lo cambió
+  ella misma desde el panel en Ajustes y en los mensajes de error ES y CA.
+- **Antes de trabajar en local, `git pull`.** El panel publica en `main` directamente.
