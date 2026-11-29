@@ -58,6 +58,16 @@ const punto = z.string().transform((valor, ctx) => {
   return { lat, lng };
 });
 
+/**
+ * Un número de un campo del panel. Cuando una editora vacía un campo
+ * `widget: number`, Decap no lo borra: guarda `""`. Sin esto, ese texto vacío
+ * no pasa como número y rompe el build, y con él cada publicación posterior
+ * (le pasó a «Reaction» el 2 de octubre de 2026). Vacío equivale a no haberlo
+ * rellenado, así que se trata igual que si el campo no estuviera.
+ */
+const numero = <T extends z.ZodType>(esquema: T) =>
+  z.preprocess((valor) => (valor === '' ? undefined : valor), esquema);
+
 /* ---------------------------------------------------------------------------
    Colaboradores — alimentan el mapa, la lista de chips y el panel lateral.
    Un colaborador, un punto en el mapa. No hay agrupaciones: añadir uno nuevo
@@ -74,7 +84,7 @@ const partners = defineCollection({
       color: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Usa un color en formato #rrggbb'),
       /* Iniciales que se ven dentro del círculo mientras no haya logo. */
       initials: z.string().min(1).max(3),
-      order: z.number().default(99),
+      order: numero(z.number().default(99)),
     },
     {
       place: z.string(),
@@ -99,8 +109,8 @@ const projects = defineCollection({
       /* Se muestra también en la portada. */
       featured: z.boolean().default(false),
       /* Orden dentro de la portada, que no es el de /proyectos. */
-      homeOrder: z.number().optional(),
-      order: z.number().default(99),
+      homeOrder: numero(z.number().optional()),
+      order: numero(z.number().default(99)),
     },
     {
       title: z.string(),
@@ -135,7 +145,7 @@ const opportunities = defineCollection({
         poster: image(),
         signupUrl: z.url().optional(),
         infopackUrl: z.url().optional(),
-        order: z.number().default(99),
+        order: numero(z.number().default(99)),
       },
       {
         /* Etiqueta sobre el cartel: "Inscripciones abiertas". */
@@ -161,8 +171,8 @@ const archive = defineCollection({
   loader: carpeta('archive'),
   schema: z.object({
     title: z.string(),
-    year: z.number().optional(),
-    order: z.number().default(99),
+    year: numero(z.number().optional()),
+    order: numero(z.number().default(99)),
   }),
 });
 
@@ -179,7 +189,7 @@ const team = defineCollection({
         /* Dibujo que acompaña a quien no tiene foto. */
         icon: z.enum(['leaf', 'music', 'sprout']).default('leaf'),
         lead: z.boolean().default(false),
-        order: z.number().default(99),
+        order: numero(z.number().default(99)),
       },
       {
         role: z.string(),
@@ -201,7 +211,7 @@ const gallery = defineCollection({
         image: image(),
         instagramUrl: z.url().startsWith('https://www.instagram.com/'),
         credit: z.string().optional(),
-        order: z.number().default(99),
+        order: numero(z.number().default(99)),
       },
       {
         alt: z.string(),
