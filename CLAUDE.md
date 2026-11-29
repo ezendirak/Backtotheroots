@@ -78,7 +78,8 @@ texto, hacer un commit o entender YAML es una decisión equivocada.
 ## 3. Arquitectura
 
 El proyecto Astro vive en la **raíz del repositorio**. La web antigua se conserva en
-`legacy/` como referencia durante la migración y **se borra al cerrar la fase 5**.
+`legacy/` como referencia durante la migración; **se borró el 29 de noviembre de 2026** y sigue
+en el historial de git (commit `bba7f19`).
 
 ```
 src/
@@ -103,7 +104,6 @@ public/
   _redirects
   assets/img/
 scripts/            copiar-decap.mjs
-legacy/             la web actual, borrar al final
 ```
 
 Son **7 rutas por idioma**, no 6: `/gracias/` es lo que necesita el formulario para
@@ -525,7 +525,7 @@ Escritos al cerrar la fase 1, con el esqueleto ya desplegado y verificado:
 
 ---
 
-## 14. Dónde estamos (5 de agosto de 2026)
+## 14. Dónde estamos (29 de noviembre de 2026)
 
 **Fases 0 a 4 cerradas y verificadas.** La fase 5 está en curso y el sitio ya se sirve en
 **`backtotheroots.cat`** (§16); el `.pages.dev` sigue vivo pero ya no es la dirección
@@ -538,7 +538,7 @@ canónica. Cada push a `main` construye y publica solo.
 | 2 · Contenido | Hecha. 8 colecciones, 39 ficheros, 240 de 242 claves migradas |
 | 3 · Componentes | Hecha. Mapa de Leaflet diferido y facade de vídeo |
 | 4 · CMS | Hecha. Panel, DecapBridge, ciclo de edición probado en producción y guía con capturas |
-| 5 · Pulido y corte | **En curso.** Dominio propio conectado; falta lo demás |
+| 5 · Pulido y corte | **Casi cerrada.** Dominio, 404, formulario, sitemap, Lighthouse y `legacy/` hechos. Faltan la baja de Netlify y el contenido de §11 |
 
 Las 2 claves sin migrar (`about.learn.toolkit.soon`, `collab.ecosys.cta`) son huérfanas:
 no las referenciaba ningún HTML de la web anterior.
@@ -591,8 +591,8 @@ Queda solo **invitar a las editoras** desde «Manage collaborators» en DecapBri
 
 ### Y después: fase 5
 
-Web3Forms (falta la access key), sitemap con `hreflang`, Lighthouse, borrar `legacy/` y dar
-de baja Netlify. El dominio propio y la página 404 ya están hechos (§16).
+Hecho: dominio, 404 (§16), formulario, sitemap, Lighthouse y borrado de `legacy/` (§17).
+Queda dar de baja Netlify y lo que falta de la ONG en §11.
 
 **La página 404 ya existe** (`src/pages/404.astro`, 5 de agosto de 2026). Antes, Cloudflare
 Pages servía `index.html` al no encontrar una ruta —el redirector de `/` a `/es/`—, así que
@@ -618,8 +618,6 @@ lista de comprobación si algún día vuelve a moverse el dominio:
 
 ### Lo que hoy se ve a medias, a propósito
 
-- **El formulario de contacto no envía.** Le falta la access key de Web3Forms (§11). El
-  `redirect` a `/gracias/` ya apunta al idioma correcto de cada página.
 - **La galería enlaza al perfil de Instagram, no a publicaciones** (§11).
 
 ### Decisión abierta
@@ -746,5 +744,45 @@ desde el panel.
   lo contrario y se corrigió. Si una editora la pierde, se la quita y se la vuelve a invitar
   desde «Manage collaborators»; el contenido no se toca, vive en Git.
 - **El formulario de contacto ya envía**: access key de Web3Forms puesta, POST nativo con
-  `redirect` a la página de gracias de cada idioma.
+  `redirect` a la página de gracias de cada idioma. Probado en producción. La key es de la
+  cuenta de Web3Forms de `info@`: los mensajes van ahí.
 - **Antes de trabajar en local, `git pull`.** El panel publica en `main` directamente.
+- **Sitemap y robots.txt generados** (`src/pages/sitemap.xml.ts`, `robots.txt.ts`). Salen
+  de la tabla de slugs y de `site`, así que no añaden otro sitio con el dominio a mano. La
+  página de gracias queda fuera y con `noindex` (`NOINDEX` en `src/i18n/index.ts`). Un
+  solo sitemap con las tres versiones enlazadas cumple lo de «sitemap por idioma» de §4:
+  es la forma que recomienda Google.
+- **Cloudflare antepone su propio bloque al robots.txt** (robots.txt gestionado: deja
+  indexar a buscadores y bloquea a los rastreadores de IA). No es nuestro y no se ha
+  tocado; es decisión de la ONG.
+- **Lighthouse en móvil, medido por primera vez:** accesibilidad 100 en las 8 páginas
+  probadas, rendimiento 90–97, buenas prácticas 100 (96 en Proyectos) y SEO 92. Lo que no
+  llega a 95 se acepta conscientemente:
+  - SEO 92: Lighthouse no conoce la línea `Content-Signal` del robots.txt de Cloudflare.
+    Google la ignora.
+  - Buenas prácticas 96: el 404 de `maxresdefault.jpg` cuando un vídeo no la tiene. Es el
+    plan B de §4 funcionando.
+  - Rendimiento: lo que queda es la primera pintura, y la pesan las tres fuentes
+    (~150 KB). Recortarlas es tocar la tipografía. En una conexión real carga en menos de
+    medio segundo.
+- **Lo que se cambió por Lighthouse:** imágenes de cabecera con `fetchpriority="high"`,
+  CSS incrustado (`build.inlineStylesheets`), encabezados del pie como `h2`, fondos de
+  `PageHero` a calidad 35 (se ven al 34 % bajo un degradado y la diferencia no se nota) y
+  un tono nuevo, **`--moss-700`**, para cumplir contraste AA en el botón verde, las
+  etiquetas `eyebrow` y los valores de Nosotras. Con permiso explícito del cliente, porque
+  toca la paleta (§10).
+- **La aparición al hacer scroll ya no oculta nada por defecto.** Antes, `.reveal` empezaba
+  invisible y dependía del JS: **sin JavaScript desaparecía medio sitio, formulario
+  incluido**, y lo de arriba esperaba al script para pintarse. Ahora el script solo marca
+  como `pending` lo que está por debajo de la pantalla. El efecto se conserva al bajar; la
+  cabecera ya no hace el fundido inicial.
+- **La cabecera de las páginas interiores no tenía margen lateral** en pantallas de menos
+  de ~1250 px: el `padding` abreviado de `.pagehero__inner` anulaba el de `.wrap`, que va
+  en el mismo elemento. Ya existía antes de esta revisión.
+- **Cloudflare inyecta `email-decode.min.js`** (Email Address Obfuscation). Es JavaScript
+  ajeno en todas las páginas y, sin JS, el correo sale como «[email protected]». Hay que
+  desactivarlo en *Scrape Shield*.
+- **`legacy/` borrado.** La web anterior sigue en git, en el commit `bba7f19`.
+- **Sigue abierto: el envío AJAX de §4** choca con la regla de §8 de no añadir JS. Hoy el
+  formulario va sin JS y salta a la página de gracias. Pendiente de decidir si se elimina
+  el requisito.

@@ -1,5 +1,5 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "legacy", "node_modules", "public/admin/decap"]
+  "exclude": ["dist", "node_modules", "public/admin/decap"]
 }

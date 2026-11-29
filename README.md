@@ -25,7 +25,7 @@ npm run dev
 Automático: cada push a `main` construye y publica en Cloudflare Pages.
 Las ramas distintas de `main` generan una URL de vista previa.
 
-## `legacy/`
+## La web anterior
 
-La web anterior (HTML/CSS/JS plano) se conserva ahí como referencia durante la
-migración. Se borra al cerrar la fase 5.
+La web anterior (HTML/CSS/JS plano) vivía en `legacy/` durante la migración. Se
+borró el 29 de noviembre de 2026; sigue en el historial de git, en el commit `bba7f19`.
