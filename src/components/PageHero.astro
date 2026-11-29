@@ -62,7 +62,8 @@ const t = useTranslations(lang);
   .pagehero__inner {
     position: relative;
     z-index: 1;
-    padding: 64px 0 58px;
+    /* Solo vertical: el margen lateral lo pone .wrap, en este mismo elemento. */
+    padding-block: 64px 58px;
   }
   .pagehero :global(.eyebrow) {
     color: var(--sprout);
