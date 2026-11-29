@@ -73,7 +73,7 @@ const NAV: NavItem[] = [
 <header class="header inner" id="top">
   <nav class="nav" aria-label={t('common.aria.nav')}>
     <a class="brand" href={localePath(lang)} aria-label={t('common.aria.brand')}>
-      <img src="/assets/img/logo-seed.png" alt={t('common.logo.alt')} width="23" height="42" />
+      <img src="/assets/img/logo-seed.png" alt={t('common.logo.alt')} width="21" height="46" />
       <span>Back to the Roots<small>{t('common.brand.tagline')}</small></span>
     </a>
 
@@ -172,11 +172,11 @@ const NAV: NavItem[] = [
     letter-spacing: -0.02em;
     color: var(--forest-900);
   }
-  /* Solo la semilla: el nombre ya va escrito al lado. Recortada de
+  /* El logo sin las letras: el nombre ya va escrito al lado. Sacado de
      logo-full.png, a 3× para pantallas de alta densidad. */
   .brand img {
     width: auto;
-    height: 42px;
+    height: 46px;
     flex: 0 0 auto;
   }
   .brand small {
