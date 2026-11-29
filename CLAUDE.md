@@ -742,6 +742,9 @@ desde el panel.
   `config/site.json`, como el resto de páginas. Cumple la regla de oro de §3.
 - **Correo nuevo, `info@backtotheroots.cat`**, ya en contenido y pie. La ONG lo cambió
   ella misma desde el panel en Ajustes y en los mensajes de error ES y CA.
+- **Con auth Classic, DecapBridge no ofrece «he olvidado la contraseña».** La guía decía
+  lo contrario y se corrigió. Si una editora la pierde, se la quita y se la vuelve a invitar
+  desde «Manage collaborators»; el contenido no se toca, vive en Git.
 - **El formulario de contacto ya envía**: access key de Web3Forms puesta, POST nativo con
   `redirect` a la página de gracias de cada idioma.
 - **Antes de trabajar en local, `git pull`.** El panel publica en `main` directamente.
