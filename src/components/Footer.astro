@@ -1,4 +1,5 @@
 ---
+import { getEntry } from 'astro:content';
 import { localePath, useTranslations, type Locale } from '../i18n';
 
 interface Props {
@@ -8,14 +9,9 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-/* TODO fase 2: email y redes pasan a la colección `config` (src/content/config/site.json)
-   para que la ONG pueda cambiarlos desde el CMS. */
-const EMAIL = 'info@backtotheroots-ngo.com';
-const SOCIAL = [
-  { name: 'Instagram', url: 'https://www.instagram.com/backtotheroots.eu/' },
-  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=100086345329479' },
-  { name: 'YouTube', url: 'https://www.youtube.com/@backtotheroots-ngo' },
-];
+/* Correo y redes salen de Ajustes (src/content/config/site.json), como en
+   contacto: así la ONG los cambia desde el panel y el pie no se queda atrás. */
+const site = await getEntry('config', 'site');
 
 const EXPLORE = [
   { page: 'about', key: 'common.nav.about' },
@@ -48,8 +44,8 @@ const year = new Date().getFullYear();
       <div>
         <h4>{t('common.footer.connect')}</h4>
         <ul>
-          <li><a href={`mailto:${EMAIL}`}>Email</a></li>
-          {SOCIAL.map((item) => <li><a href={item.url} target="_blank" rel="noopener">{item.name}</a></li>)}
+          <li><a href={`mailto:${site.data.email}`}>Email</a></li>
+          {site.data.social.map((item) => <li><a href={item.url} target="_blank" rel="noopener">{item.name}</a></li>)}
         </ul>
       </div>
     </div>
