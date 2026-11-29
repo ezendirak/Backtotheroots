@@ -48,12 +48,6 @@ const FACT_ICONS = [
     opportunity && (
       <section class="section" aria-labelledby="opp-h">
         <div class="wrap">
-          <div class="section__head reveal">
-            <span class="eyebrow">{t('section.eyebrow')}</span>
-            <h2 id="opp-h">{t('section.h2')}</h2>
-            <p>{t('section.p')}</p>
-          </div>
-
           <div class="opp reveal">
             <div class="opp__poster">
               {opportunity.flag && <span class="flag">{opportunity.flag}</span>}
@@ -65,7 +59,7 @@ const FACT_ICONS = [
               />
             </div>
             <div class="opp__body">
-              <h3>{opportunity.title}</h3>
+              <h2 id="opp-h">{opportunity.title}</h2>
               <span class="opp__where">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M12 21s-7-6.3-7-11a7 7 0 0114 0c0 4.7-7 11-7 11z" />
@@ -175,7 +169,7 @@ const FACT_ICONS = [
   .opp__body {
     padding: 38px 40px;
   }
-  .opp__body h3 {
+  .opp__body h2 {
     font-size: clamp(1.6rem, 3vw, 2.2rem);
     margin-bottom: 8px;
   }
