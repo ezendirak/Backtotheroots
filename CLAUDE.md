@@ -45,7 +45,7 @@ tocar código**.
   solución correcta. Se conserva, componentizada.
 - **Galería de Instagram como imágenes locales** que enlazan al post. Se conserva.
 - **Accesibilidad**: skip link, `aria-label`, `aria-current`, `aria-expanded` en el menú
-  móvil, `role="application"` en el mapa, `prefers-reduced-motion`. Es el suelo mínimo,
+  móvil, `prefers-reduced-motion`. Es el suelo mínimo,
   no el techo: al componentizar hay que reponerlo todo, no darlo por hecho.
 - **Identidad visual**: paleta bosque/avena/clay, Bricolage Grotesque + Hanken Grotesque
   + Caveat, animaciones de vine y reveal on scroll.
@@ -61,7 +61,7 @@ tocar código**.
 | Auth editoras | **DecapBridge** | Login por email y contraseña, sin cuenta de GitHub |
 | Hosting | **Cloudflare Pages** | 500 builds/mes y ancho de banda ilimitado. Netlify descartado, ver §6 |
 | Formulario | **Web3Forms** | 250 envíos/mes gratis, sin backend. Netlify Forms **no funciona** fuera de Netlify |
-| Mapa | **Leaflet** como isla + tiles CARTO Positron | Ya funciona, es ligero, no requiere API key |
+| Colaboradores | **Rejilla de fichas** con logo, sin mapa | Decisión del cliente (noviembre de 2026): más clara y sin JS. Ver §17 |
 | Instagram | **Galería curada desde el CMS** | La API oficial murió para cuentas personales (ver §5) |
 | Diseño | **Conservar identidad, refinar detalles** | Decisión explícita del cliente |
 | Idiomas | **ES / CA / EN** con rutas `/es/ /ca/ /en/` y **slug traducido** | SEO real con `hreflang`: cada idioma posiciona con sus palabras |
@@ -93,7 +93,7 @@ src/
     config/         site.json  (email y redes sociales)
     pages/          home.json, about.json…  (titulares y textos de botón)
   i18n/             es.json  ca.json  en.json   ← SOLO textos de UI
-  components/       Header, Footer, VideoFacade, PartnerMap, ProjectCard, Gallery
+  components/       Header, Footer, PageHero, VideoFacade, PartnerGrid, ProjectCard
   layouts/          Base.astro
   pages/[lang]/     index, [about], [projects], [opportunities], [collaborate], [contact], [thanks]
   styles/           tokens.css  base.css
@@ -137,8 +137,8 @@ el nombre del fichero es el parámetro de ruta, y su valor concreto lo pone
 > **El contenido nunca se escribe en un componente.** Si un dato aparece en pantalla y
 > puede cambiar sin que cambie el diseño, va en `src/content/`.
 
-Consecuencia directa: añadir un colaborador es **crear un fichero**, y aparece solo en el
-mapa, en la lista de chips y en el panel lateral, en los tres idiomas.
+Consecuencia directa: añadir un colaborador es **crear un fichero**, y aparece solo en la
+página «Colabora», en los tres idiomas.
 
 ### Esquemas
 
@@ -153,7 +153,7 @@ que genera la forma de §7: `es` con todo y obligatorio, `ca`/`en` opcionales y 
 
 Campos mínimos por colección:
 
-- **partners**: `name`, `place`, `location` (punto GeoJSON del widget de mapa), `color`,
+- **partners**: `name`, `place`, `logo?`, `color`,
   `initials`, `description` (por idioma)
 - **projects**: `title`, `theme[]`, `youtubeId`, `description` (por idioma), `date`, `stats[]?`
 - **opportunities**: `title`, `dates`, `status` (abierta/cerrada), `pdf?`, `body`
@@ -166,37 +166,24 @@ Campos mínimos por colección:
 
 ## 4. Requisitos funcionales
 
-### Mapa de colaboradores (`/colabora`)
+### Colaboradores (`/colabora`)
 
-- Leaflet cargado **solo** en esta página y **solo** cuando hace falta. Entra como
-  **dependencia npm**, nunca desde un CDN.
-- **No es una isla de framework.** `client:visible` exige React, Preact o similar, y meter
-  un framework entero para un mapa es justo lo contrario de lo que persigue este proyecto.
-  El componente es un `.astro` normal con un `<script>` que hace `import()` dinámico de
-  Leaflet cuando el contenedor entra en viewport **o** cuando alguien pulsa un chip, lo que
-  ocurra antes. Mismo resultado, cero framework: el HTML no referencia Leaflet, solo se
-  descarga al usarlo.
-- **Sin JavaScript la página sigue leyéndose**: las fichas de los colaboradores se
-  renderizan en el servidor y se ven todas apiladas; el mapa y los chips solo aparecen
-  cuando el JS confirma que puede manejarlos.
-- Marcadores personalizados: círculo con el color del colaborador y borde blanco. Los
-  colores actuales son **provisionales**: solo tienen que distinguirse entre sí. La
-  intención a futuro es usar los logos de cada entidad, así que el componente no debe
-  asumir que el identificador visual es un color plano.
-- **Un colaborador, un punto. No hay agrupaciones.** La web anterior juntaba las tres
-  entidades de Barcelona bajo un único marcador con badge numérico, con su mini-lista y su
-  botón "volver", porque las tres compartían la coordenada del centro de la ciudad. Con las
-  direcciones reales (agosto de 2026) cada una tiene su punto y todo eso sobra: menos
-  código, menos CSS y un campo menos que explicar en el CMS. Añadir un colaborador es
-  crear un fichero y marcar su sitio en el mapa.
-- Al pulsar un marcador o un chip de la lista: se resalta el punto, el mapa vuela hacia
-  él y el panel lateral muestra su ficha.
-- Datos leídos de la colección `partners`. **Nada hardcodeado.** La coordenada llega como
-  punto GeoJSON en texto (lo que escribe el widget de mapa del CMS) y el esquema Zod la
-  convierte a `lat`/`lng`: fuera del contenido nadie tiene que saber qué es GeoJSON.
-- Atribución obligatoria en el mapa: `© CARTO © OpenMapTiles © OpenStreetMap contributors`
-  (la atribución actual omite OpenMapTiles — corregirlo).
-- `scrollWheelZoom: false` para no secuestrar el scroll de la página.
+- Una **ficha por entidad** en rejilla (`PartnerGrid.astro`), HTML puro, **sin JS**.
+  Sustituye al mapa de Leaflet, que se eliminó a petición del cliente en noviembre de 2026
+  (§17): las fichas se leen de un vistazo y no dependen de un mapa ni de un tercero.
+- Con **logo** subido se ve el logo, en una caja de altura fija para que fichas con logos
+  apaisados, verticales o cuadrados alineen igual. Sin logo, el círculo con el `color` y las
+  `initials` de la entidad. Los colores solo tienen que distinguirse entre sí.
+- La última ficha invita a sumarse y lleva a contacto.
+- Datos leídos de la colección `partners`. **Nada hardcodeado.**
+
+### Enlaces dentro de un texto
+
+- Los párrafos que necesitan enlaces usan en el panel el widget `markdown` con **solo** el
+  botón de enlace (`buttons: [link]`). La plantilla los pinta con `conEnlaces()`
+  (`src/lib/content.ts`), que convierte `[texto](https://…)` en `<a>` y **escapa todo lo
+  demás**: desde el panel no se puede colar HTML. Hoy solo el bloque «Ecosistemas» de
+  `/colabora`; para otro párrafo, mismo widget y mismo ayudante.
 
 ### Vídeos
 
@@ -291,8 +278,6 @@ por si acaso". Estado verificado en agosto de 2026:
 | Cloudflare Pages | 0 € | 500 builds/mes, ancho de banda ilimitado |
 | DecapBridge | 0 € | Invitaciones por email, login con Google/Microsoft o contraseña |
 | Web3Forms | 0 € | 250 envíos/mes, historial de 30 días |
-| Leaflet | 0 € | BSD-2 |
-| Tiles CARTO | 0 € | Uso no comercial, **atribución obligatoria** |
 | Fuentes (OFL) | 0 € | Self-hosted |
 | GitHub | 0 € | Repo privado o público, indistinto |
 | YouTube embeds | 0 € | — |
@@ -338,7 +323,7 @@ ayuda en cada campo:
 
 ```
 Proyectos       → título, tema, ID de YouTube, cifras, textos ES/CA/EN
-Colaboradores   → nombre, ubicación (selector de mapa), color, textos
+Colaboradores   → nombre, logo, ubicación (texto), color, textos
 Oportunidades   → fechas, plazas, cartel, dosier, estado (abierta/cerrada)
 Convocatorias   → listado histórico, solo título
 Equipo          → nombre, rol, biografía, foto
@@ -357,8 +342,6 @@ Requisitos del panel:
   Google o Microsoft, se cambia el sitio a **PKCE** en DecapBridge y el `backend` pasa a
   usar `auth_type: pkce` con `base_url` y `app_id` en vez de `identity_url`. Entonces el
   panel redirige a la página de login de DecapBridge, que es donde viven esos botones.
-- La ubicación de un colaborador se elige con el **widget de mapa**, no escribiendo
-  coordenadas a mano.
 - Los campos por idioma usan la configuración `i18n` nativa de Decap con
   `structure: single_file` y el castellano por defecto. **El idioma va en el primer nivel
   del fichero**, no dentro de cada campo — ver §15.
@@ -390,9 +373,9 @@ y le encima lo traducido. **Un campo sin traducir sale en castellano, nunca en b
 
 - **TypeScript estricto.** Nada de `any`.
 - **Componentes `.astro` por defecto.** Solo se usa JS en cliente cuando la interactividad
-  lo exige. Hoy son dos sitios y no más: el **layout** (menú móvil, raíz de scroll y
-  aparición de bloques, ~30 líneas que ya existían en la web actual y son parte de la
-  identidad visual) y el **mapa** de colaboradores, que además es la única isla.
+  lo exige. Hoy es un solo sitio: el **layout** (menú móvil, raíz de scroll y aparición de
+  bloques, ~30 líneas que ya existían en la web actual y son parte de la identidad visual).
+  El mapa de colaboradores, que era el otro, se eliminó en noviembre de 2026 (§17).
 - **Cero JS en cliente** en páginas que no lo necesiten. Es una web informativa.
 - **Herramientas de desarrollo aparte.** `@astrojs/check` y `typescript` son
   `devDependencies`: hacen falta para que `npm run check` valide los tipos, y no viajan al
@@ -465,7 +448,7 @@ bloquea el cierre de la fase 5.
 | PDF del PIF | `/colabora`. Hoy el botón "Descargar PIF" es un `mailto:`, no un PDF | Pendiente, a futuro |
 | Correo de la ONG en el dominio nuevo | `info@backtotheroots.cat` con Google Workspace for Nonprofits | **Hecho** (29 nov 2026). Falta comprobar SPF, DKIM y DMARC (§16) |
 | Access key de Web3Forms | Formulario de contacto. Generada con `info@backtotheroots.cat` | **Hecho** (29 nov 2026). Va en `[contact].astro` |
-| Logos de las entidades colaboradoras | Sustituir los círculos de color del mapa | A futuro |
+| Logos de las entidades colaboradoras | Sustituir los círculos de color de las fichas. Se suben desde el panel, campo «Logo» | Pendiente |
 | Traducción de los títulos y descripciones SEO | `pages/*.json`, campo `seo`. Solo existen en castellano; las versiones CA y EN caen al castellano y eso les resta posicionamiento | Pendiente |
 | Titular y botón de la página de gracias | Textos nuevos: "¡Gracias!" y "Volver al inicio", con sus versiones CA y EN. El cuerpo sí reutiliza el mensaje de confirmación que ya existía traducido | Pendiente de confirmar |
 | Divergencias CA/EN respecto al castellano | Se irán listando aquí durante la fase 2 | Por detectar |
@@ -620,11 +603,6 @@ lista de comprobación si algún día vuelve a moverse el dominio:
 
 - **La galería enlaza al perfil de Instagram, no a publicaciones** (§11).
 
-### Decisión abierta
-
-Con todo Cataluña encuadrado, los tres puntos de Barcelona se ven pegados: están a 1,9 km
-el más cercano, unos 8 píxeles a ese zoom. Al pulsar un chip el mapa vuela a zoom 12 y se
-separan bien. Pendiente de decidir si el encuadre inicial molesta; se ajusta con una línea.
 
 ---
 
@@ -786,3 +764,17 @@ desde el panel.
 - **Sigue abierto: el envío AJAX de §4** choca con la regla de §8 de no añadir JS. Hoy el
   formulario va sin JS y salta a la página de gracias. Pendiente de decidir si se elimina
   el requisito.
+- **Fuera el mapa de colaboradores**, a petición del cliente. En su lugar, una rejilla de
+  fichas con logo opcional (cae al círculo de color con iniciales). Se van con él Leaflet
+  y `@types/leaflet`, las teselas de CARTO, el campo «Punto en el mapa» del panel y su
+  captura de la guía, y la única isla de JS de la web. El campo `location` se borró de las
+  siete fichas. Las notas de §12, §13 y §15 sobre el mapa quedan como historial.
+- **Enlaces dentro de un texto desde el panel**: widget markdown con solo el botón de
+  enlace y el ayudante `conEnlaces()` (§4). Primer uso: «ECOSystems» enlaza a
+  `ecosystems.gaiaeducation.org`. Falta decidir dónde enlazar `opencommunities.eu`: el
+  texto actual no nombra Open Communities.
+- **Redes sociales nuevas**: `instagram.com/backtotheroots.cat`,
+  `facebook.com/backtotheroots.cat`, `youtube.com/@backtotheroots-cat`.
+- **Logo de cabecera, pie y favicon**: el logo sin las letras, sacado de `logo-full.png`
+  conservando solo el dibujo conectado a la semilla y las hojas (`logo-seed.png`,
+  `favicon.png`). La imagen para compartir mantiene el logo completo.

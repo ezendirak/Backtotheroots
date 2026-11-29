@@ -2,7 +2,6 @@
   "es": {
     "name": "Cuida la Vida",
     "place": "Barcelona",
-    "location": "{\"type\":\"Point\",\"coordinates\":[2.1559,41.3726]}",
     "color": "#a65c2e",
     "initials": "CV",
     "description": "Asociación de facilitadoras que promueve el bienestar psicosocial a través del arte, el movimiento y la Biodanza.",

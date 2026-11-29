@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n';
+import { localize } from '../lib/content';
+
+/*
+ * Las entidades colaboradoras, una ficha cada una. Sin JavaScript: es una
+ * rejilla de HTML. Si la entidad tiene logo subido, se ve el logo; si no, el
+ * círculo con su color y sus iniciales. Añadir una entidad es crear su ficha
+ * en el panel («Colaboradores»): aparece aquí sola, en los tres idiomas.
+ */
+interface Props {
+  partners: CollectionEntry<'partners'>[];
+  lang: Locale;
+  texts: { label: string; joinName: string; joinDesc: string; joinCta: string; joinHref: string };
+}
+
+const { partners, lang, texts } = Astro.props;
+const fichas = partners.map((p) => ({ id: p.id, ...localize(p.data, lang) }));
+---
+
+<ul class="partners" aria-label={texts.label}>
+  {
+    fichas.map((partner) => (
+      <li class="partner">
+        {partner.logo ? (
+          <div class="partner__logo">
+            <Image src={partner.logo} alt={`Logo de ${partner.name}`} height={64} densities={[1, 2]} />
+          </div>
+        ) : (
+          <div class="partner__mark" style={`--partner-color: ${partner.color}`} aria-hidden="true">
+            {partner.initials}
+          </div>
+        )}
+        <h3>{partner.name}</h3>
+        <span class="partner__place">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path d="M12 21s-7-6.3-7-11a7 7 0 0114 0c0 4.7-7 11-7 11z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <span>{partner.place}</span>
+        </span>
+        <p>{partner.description}</p>
+      </li>
+    ))
+  }
+
+  <li class="partner partner--join">
+    <div class="partner__mark partner__mark--dark" aria-hidden="true">+</div>
+    <h3>{texts.joinName}</h3>
+    <p>{texts.joinDesc}</p>
+    <a class="btn btn--moss partner__cta" href={texts.joinHref}>{texts.joinCta}</a>
+  </li>
+</ul>
+
+<style>
+  .partners {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .partner {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .partner h3 {
+    font-size: 1.2rem;
+    color: var(--forest-950);
+    margin-top: 16px;
+  }
+  .partner p {
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+
+  /* El logo se ajusta a una caja fija para que todas las fichas alineen igual,
+     tengan logo apaisado, vertical o cuadrado. */
+  .partner__logo {
+    height: 64px;
+    display: flex;
+    align-items: center;
+  }
+  .partner__logo :global(img) {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .partner__mark {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--partner-color, var(--moss-600));
+    color: #fff;
+    font-family: var(--ff-display);
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+  }
+  .partner__mark--dark {
+    background: var(--forest-900);
+    font-size: 1.6rem;
+  }
+
+  .partner__place {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--moss-700);
+    font-weight: 700;
+    font-size: 0.82rem;
+    margin: 2px 0 10px;
+  }
+
+  .partner--join {
+    background: var(--oat-50);
+    border-style: dashed;
+  }
+  .partner__cta {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  .partner--join p {
+    margin-bottom: 18px;
+  }
+</style>

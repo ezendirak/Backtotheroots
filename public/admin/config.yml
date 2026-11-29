@@ -148,7 +148,7 @@ collections:
   - name: partners
     label: Colaboradores
     label_singular: Colaborador
-    description: Las entidades del mapa de la página «Colabora».
+    description: Las entidades colaboradoras de la página «Colabora», una ficha cada una.
     folder: src/content/partners
     extension: json
     format: json
@@ -167,22 +167,22 @@ collections:
         widget: string
         i18n: true
         hint: Lo que se lee en la ficha, por ejemplo «Castellgalí, Bages».
-      - name: location
-        label: Punto en el mapa
-        widget: map
-        type: Point
-        decimals: 5
+      - name: logo
+        label: Logo
+        widget: image
+        required: false
+        choose_url: false
         hint: >-
-          Mueve el mapa hasta la sede de la entidad y haz clic para poner el
-          punto. No hace falta escribir coordenadas.
+          Opcional. Mejor en PNG con fondo transparente. Mientras no haya logo, la
+          ficha muestra un círculo con el color y las iniciales de abajo.
       - name: color
-        label: Color del punto
+        label: Color del círculo
         widget: color
         enable_alpha: false
         allow_input: true
         hint: >-
-          Color del círculo en el mapa. Solo tiene que distinguirse del resto de
-          entidades.
+          Solo se usa si la entidad no tiene logo. Tiene que distinguirse del resto
+          de entidades.
       - name: initials
         label: Iniciales
         widget: string
@@ -848,25 +848,20 @@ collections:
               - { name: c4t, label: Tarjeta 4 · título, widget: string, i18n: true }
               - { name: c4p, label: Tarjeta 4 · texto, widget: text, i18n: true }
               - { name: c4a, label: Tarjeta 4 · texto del enlace, widget: string, i18n: true }
-          - name: map
-            label: Bloque del mapa
+          - name: partners
+            label: Bloque de colaboraciones
             widget: object
             i18n: true
-            hint: Las entidades del mapa se editan en la colección «Colaboradores».
+            hint: Las fichas de las entidades se editan en la colección «Colaboradores».
             fields:
               - { name: eyebrow, label: Antetítulo, widget: string, i18n: true }
               - { name: h2, label: Titular, widget: string, i18n: true }
               - { name: p, label: Entradilla, widget: text, i18n: true }
-              - name: empty
-                label: Mensaje del panel vacío
-                widget: string
-                i18n: true
-                hint: Lo que se lee a la derecha del mapa antes de elegir una entidad.
           - name: join
             label: Ficha «Únete»
             widget: object
             i18n: true
-            hint: La última tarjeta del mapa, la que invita a sumarse.
+            hint: La última ficha de las colaboraciones, la que invita a sumarse.
             fields:
               - { name: name, label: Título, widget: string, i18n: true }
               - { name: desc, label: Texto, widget: text, i18n: true }
@@ -878,8 +873,26 @@ collections:
             fields:
               - { name: eyebrow, label: Antetítulo, widget: string, i18n: true }
               - { name: h2, label: Titular, widget: string, i18n: true }
-              - { name: p1, label: Párrafo 1, widget: text, i18n: true }
-              - { name: p2, label: Párrafo 2, widget: text, i18n: true }
+              - name: p1
+                label: Párrafo 1
+                widget: markdown
+                i18n: true
+                modes: [rich_text]
+                buttons: [link]
+                editor_components: []
+                hint: >-
+                  Para poner un enlace, selecciona las palabras y pulsa el botón del
+                  eslabón de la barra.
+              - name: p2
+                label: Párrafo 2
+                widget: markdown
+                i18n: true
+                modes: [rich_text]
+                buttons: [link]
+                editor_components: []
+                hint: >-
+                  Para poner un enlace, selecciona las palabras y pulsa el botón del
+                  eslabón de la barra.
           - name: give
             label: Bloque de donaciones
             widget: object

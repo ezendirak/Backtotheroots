@@ -25,11 +25,10 @@
       "c1a": "Ver oportunidades",
       "c4p": "Comparte nuestros proyectos en redes sociales y ayúdanos a llegar a más jóvenes y comunidades."
     },
-    "map": {
+    "partners": {
       "eyebrow": "Colaboraciones",
       "h2": "Crecemos en red",
-      "p": "Asociaciones y espacios con los que hemos compartido proyectos, ideas y raíces. Toca un punto del mapa para descubrir cada colaboración.",
-      "empty": "Toca cualquier punto verde del mapa —o su nombre en la lista— para conocer a cada colaborador."
+      "p": "Asociaciones y espacios con los que hemos compartido proyectos, ideas y raíces."
     },
     "join": {
       "name": "¿Tu entidad?",
@@ -39,7 +38,7 @@
     "ecosystems": {
       "eyebrow": "Expandiendo la red",
       "h2": "ECOSystems: creciendo en comunidad",
-      "p1": "Formamos parte de ECOSystems, una iniciativa europea que une jóvenes, comunidades y organizaciones para promover la sostenibilidad, la inclusión y la educación ambiental.\n",
+      "p1": "Formamos parte de [ECOSystems](https://ecosystems.gaiaeducation.org/index.html), una iniciativa europea que une jóvenes, comunidades y organizaciones para promover la sostenibilidad, la inclusión y la educación ambiental.",
       "p2": "Un espacio para compartir aprendizajes, crear conexiones y descubrir nuevas formas de cuidar nuestro entorno desde la participación y la acción colectiva."
     },
     "give": {
@@ -73,11 +72,10 @@
       "c1a": "Veure oportunitats",
       "c4p": "Comparteix els nostres projectes a les xarxes socials i ajuda'ns a arribar a més joves i comunitats."
     },
-    "map": {
+    "partners": {
       "eyebrow": "Col·laboracions",
       "h2": "Creixem en xarxa",
-      "p": "Associacions i espais amb qui hem compartit projectes, idees i arrels. Toca un punt del mapa per descobrir cada col·laboració.",
-      "empty": "Toca qualsevol punt verd del mapa —o el seu nom a la llista— per conèixer cada col·laborador."
+      "p": "Associacions i espais amb qui hem compartit projectes, idees i arrels."
     },
     "join": {
       "name": "La teva entitat?",
@@ -87,7 +85,7 @@
     "ecosystems": {
       "eyebrow": "Expandint la xarxa",
       "h2": "ECOSystems: creixent en comunitat",
-      "p1": "Formem part d'ECOSystems, una iniciativa europea que uneix joves, comunitats i organitzacions per promoure la sostenibilitat, la inclusió i l'educació ambiental.\n",
+      "p1": "Formem part d'[ECOSystems](https://ecosystems.gaiaeducation.org/index.html), una iniciativa europea que uneix joves, comunitats i organitzacions per promoure la sostenibilitat, la inclusió i l'educació ambiental.",
       "p2": "Un espai per compartir aprenentatges, crear connexions i descobrir noves formes de tenir cura del nostre entorn des de la participació i l'acció col·lectiva."
     },
     "give": {
@@ -121,11 +119,10 @@
       "c1a": "See opportunities",
       "c4p": "Share our projects on social media and help us reach more young people and communities."
     },
-    "map": {
+    "partners": {
       "eyebrow": "Collaborations",
       "h2": "We grow as a network",
-      "p": "Associations and spaces we've shared projects, ideas and roots with. Tap a point on the map to discover each collaboration.",
-      "empty": "Tap any green point on the map — or its name in the list — to meet each collaborator."
+      "p": "Associations and spaces we've shared projects, ideas and roots with."
     },
     "join": {
       "name": "Your organisation?",
@@ -135,7 +132,7 @@
     "ecosystems": {
       "eyebrow": "European project",
       "h2": "ECOSystems: growing as a community",
-      "p1": "We are part of ECOSystems, a European initiative that brings together young people, communities and organisations to promote sustainability, inclusion and environmental education.",
+      "p1": "We are part of [ECOSystems](https://ecosystems.gaiaeducation.org/index.html), a European initiative that brings together young people, communities and organisations to promote sustainability, inclusion and environmental education.",
       "p2": "A space to share learning, build connections and discover new ways to care for our environment through participation and collective action."
     },
     "give": {

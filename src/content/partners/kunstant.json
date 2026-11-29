@@ -2,7 +2,6 @@
   "es": {
     "name": "Kunstant",
     "place": "Barcelona",
-    "location": "{\"type\":\"Point\",\"coordinates\":[2.144,41.4051]}",
     "color": "#e4a63c",
     "initials": "K",
     "description": "Colectivo interdisciplinar artístico centrado en la creación documental, comunitaria y de memoria viva.",

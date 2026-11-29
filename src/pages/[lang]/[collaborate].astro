@@ -4,10 +4,10 @@ import { getCollection, getEntry } from 'astro:content';
 import ecosystemsLogo from '../../assets/img/ecosystems-logo.png';
 import vaterSeco from '../../assets/img/vater-seco.jpg';
 import PageHero from '../../components/PageHero.astro';
-import PartnerMap from '../../components/PartnerMap.astro';
+import PartnerGrid from '../../components/PartnerGrid.astro';
 import Base from '../../layouts/Base.astro';
 import { localePath, pathsFor, type Locale } from '../../i18n';
-import { usePageText } from '../../lib/content';
+import { conEnlaces, usePageText } from '../../lib/content';
 
 export const getStaticPaths = () => pathsFor('collaborate');
 
@@ -103,18 +103,17 @@ const DOWNLOAD_ICON =
   <section class="section section--oat" aria-labelledby="colab-h">
     <div class="wrap">
       <div class="section__head reveal">
-        <span class="eyebrow">{t('map.eyebrow')}</span>
-        <h2 id="colab-h">{t('map.h2')}</h2>
-        <p>{t('map.p')}</p>
+        <span class="eyebrow">{t('partners.eyebrow')}</span>
+        <h2 id="colab-h">{t('partners.h2')}</h2>
+        <p>{t('partners.p')}</p>
       </div>
 
       <div class="reveal">
-        <PartnerMap
+        <PartnerGrid
           partners={partners}
           lang={lang}
           texts={{
-            empty: t('map.empty'),
-            mapLabel: t('map.h2'),
+            label: t('partners.h2'),
             joinName: t('join.name'),
             joinDesc: t('join.desc'),
             joinCta: t('join.cta'),
@@ -134,8 +133,8 @@ const DOWNLOAD_ICON =
         <div class="ecosys__body">
           <span class="eyebrow">{t('ecosystems.eyebrow')}</span>
           <h2 id="ecosys-h">{t('ecosystems.h2')}</h2>
-          <p>{t('ecosystems.p1')}</p>
-          <p>{t('ecosystems.p2')}</p>
+          <p set:html={conEnlaces(t('ecosystems.p1'))} />
+          <p set:html={conEnlaces(t('ecosystems.p2'))} />
         </div>
       </div>
     </div>
@@ -256,6 +255,16 @@ const DOWNLOAD_ICON =
   .ecosys__body p {
     color: var(--muted);
     margin-bottom: 12px;
+  }
+  /* Enlaces puestos desde el panel dentro del texto (ver `conEnlaces`). */
+  .ecosys__body p :global(a) {
+    color: var(--moss-700);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ecosys__body p :global(a:hover) {
+    color: var(--forest-900);
   }
 
   .section__head--center {

@@ -59,3 +59,24 @@ export function usePageText(
     return value;
   };
 }
+
+/**
+ * Convierte en enlaces los `[texto](https://…)` que escribe el botón «enlace»
+ * del panel (widget markdown), y nada más: todo lo demás se escapa, así que un
+ * texto del panel nunca puede meter HTML en la página. Pensado para usarse con
+ * `set:html`. Los enlaces abren en otra pestaña porque siempre son externos.
+ */
+export function conEnlaces(texto: string): string {
+  const escapado = texto
+    .trim()
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    // Decap escapa con «\» algunos signos (\. \- \!…): se le quita la barra.
+    .replace(/\\([\\`*_{}[\]()#+\-.!])/g, '$1');
+  return escapado.replace(
+    /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener">$1</a>'
+  );
+}

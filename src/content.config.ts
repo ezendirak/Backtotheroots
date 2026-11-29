@@ -31,34 +31,6 @@ function traducible<C extends z.ZodRawShape, T extends z.ZodRawShape>(compartido
 }
 
 /**
- * El punto que escribe el widget de mapa de Decap: una geometría GeoJSON
- * serializada, `{"type":"Point","coordinates":[lng, lat]}`. Se traduce aquí a
- * latitud y longitud para que nadie más tenga que saber de GeoJSON, y para que
- * un punto mal formado rompa el build en vez de dejar el mapa en blanco.
- */
-const punto = z.string().transform((valor, ctx) => {
-  let coordenadas: unknown;
-  try {
-    coordenadas = (JSON.parse(valor) as { coordinates?: unknown }).coordinates;
-  } catch {
-    ctx.addIssue({ code: 'custom', message: `La ubicación no es un punto válido: ${valor}` });
-    return z.NEVER;
-  }
-
-  const [lng, lat] = Array.isArray(coordenadas) ? coordenadas : [];
-  if (typeof lat !== 'number' || typeof lng !== 'number') {
-    ctx.addIssue({ code: 'custom', message: `La ubicación no tiene coordenadas: ${valor}` });
-    return z.NEVER;
-  }
-  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) {
-    ctx.addIssue({ code: 'custom', message: `La ubicación cae fuera del mundo: ${valor}` });
-    return z.NEVER;
-  }
-
-  return { lat, lng };
-});
-
-/**
  * Un campo opcional del panel. Cuando una editora vacía un campo, Decap no lo
  * borra: guarda `""`. Para un número eso rompe el build, y con él cada
  * publicación posterior (le pasó a «Reaction» el 2 de octubre de 2026); para
@@ -79,18 +51,16 @@ function sinVacios(valor: unknown): unknown {
 }
 
 /* ---------------------------------------------------------------------------
-   Colaboradores — alimentan el mapa, la lista de chips y el panel lateral.
-   Un colaborador, un punto en el mapa. No hay agrupaciones: añadir uno nuevo
-   es crear este fichero y marcar su sitio, nada más.
+   Colaboradores — una ficha por entidad en la página «Colabora». Añadir una
+   nueva es crear este fichero desde el panel, nada más.
 --------------------------------------------------------------------------- */
 const partners = defineCollection({
   loader: carpeta('partners'),
-  schema: traducible(
+  schema: ({ image }) => traducible(
     {
       name: z.string(),
-      location: punto,
-      /* Provisional: solo tiene que distinguirse del resto. La intención a futuro
-         es sustituirlo por el logo de la entidad. */
+      /* Si hay logo, se ve el logo; si no, el círculo de color con las iniciales. */
+      logo: vacio(image().optional()),
       color: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Usa un color en formato #rrggbb'),
       /* Iniciales que se ven dentro del círculo mientras no haya logo. */
       initials: z.string().min(1).max(3),
