@@ -790,3 +790,13 @@ desde el panel.
   `pages/*.json`. Los textos alternativos de esas fotos estaban escritos a mano y solo en
   castellano; pasan a `imageAlt`, traducible. El logo de la portada sigue en la plantilla:
   es la marca, no contenido.
+- **Un panel abierto con la configuración vieja borra los campos nuevos al guardar.**
+  Pasó el mismo día: se añadieron las imágenes de página, una editora guardó Colabora con
+  el panel cargado de antes, Decap escribió solo los campos que conocía y desaparecieron
+  `hero.image` y `ecosystems.image`. El build falló y la web se quedó parada sin aviso.
+  Regla desde entonces: **un campo nuevo en `pages` nunca puede romper el build si falta.**
+  `usePageImage`, `usePageList` y `usePageValue` devuelven vacío y la plantilla no pinta
+  lo que depende de ellos. Y tras cambiar `config.yml`, avisar a la ONG de que recargue
+  el panel (Ctrl+F5).
+- **Talleres de Nosotras como lista** (`learn.workshops`, widget `list`): ya no son cinco
+  campos fijos. El enlace del toolkit pasa de la plantilla a `learn.toolkitUrl`.

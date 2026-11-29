@@ -695,18 +695,23 @@ collections:
               - { name: toolkitSub, label: Recurso · subtítulo, widget: string, i18n: true }
               - { name: toolkitP, label: Recurso · texto, widget: text, i18n: true }
               - { name: toolkitCta, label: Recurso · texto del botón, widget: string, i18n: true }
+              - name: toolkitUrl
+                label: Recurso · enlace del botón
+                widget: string
+                pattern: ['^https?://', 'Tiene que empezar por https://']
+                hint: La dirección completa a la que lleva el botón de descarga, con https://.
               - { name: workshopsTag, label: Talleres · etiqueta, widget: string, i18n: true }
               - { name: workshopsTitle, label: Talleres · título, widget: string, i18n: true }
               - { name: workshopsP, label: Talleres · texto, widget: text, i18n: true }
-              - name: chip1
-                label: Taller 1
-                widget: string
+              - name: workshops
+                label: Talleres
+                label_singular: Taller
+                widget: list
                 i18n: true
-                hint: Las cinco etiquetas con los tipos de taller.
-              - { name: chip2, label: Taller 2, widget: string, i18n: true }
-              - { name: chip3, label: Taller 3, widget: string, i18n: true }
-              - { name: chip4, label: Taller 4, widget: string, i18n: true }
-              - { name: chip5, label: Taller 5, widget: string, i18n: true }
+                field: { name: name, label: Taller, widget: string }
+                hint: >-
+                  Las etiquetas con los tipos de taller. Puedes añadir, quitar y cambiar
+                  el orden arrastrándolas.
               - { name: ctaText, label: Cierre · texto, widget: text, i18n: true }
               - { name: ctaBtn, label: Cierre · texto del botón, widget: string, i18n: true }
           - name: why

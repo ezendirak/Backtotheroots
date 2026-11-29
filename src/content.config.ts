@@ -47,7 +47,9 @@ const vacio = <T extends z.ZodType>(esquema: T) =>
  */
 function sinVacios(valor: unknown): unknown {
   if (typeof valor !== 'object' || valor === null || Array.isArray(valor)) return valor;
-  return Object.fromEntries(Object.entries(valor).filter(([, v]) => v !== ''));
+  return Object.fromEntries(
+    Object.entries(valor).filter(([, v]) => v !== '' && !(Array.isArray(v) && v.length === 0))
+  );
 }
 
 /* ---------------------------------------------------------------------------
@@ -232,13 +234,14 @@ const config = defineCollection({
 const pages = defineCollection({
   loader: carpeta('pages'),
   schema: ({ image }) => {
-    /* Cada sección es una bolsa de textos. La única excepción es `image`: una
+    /* Cada sección es una bolsa de textos (o listas de textos, como los
+       talleres de Nosotras). La única excepción es `image`: una
        foto subida desde el panel (el fondo de la cabecera, la foto de un
        bloque), que pasa por el optimizador de Astro como el resto. No se
        traduce, así que solo existe en castellano (ver `usePageImage`). */
     const secciones = z.record(
       z.string(),
-      z.object({ image: vacio(image().optional()) }).catchall(z.string())
+      z.object({ image: vacio(image().optional()) }).catchall(z.union([z.string(), z.array(z.string())]))
     );
     /* En catalán e inglés, un texto vacío se descarta y sale el castellano. */
     const seccionesTraducidas = z.preprocess(

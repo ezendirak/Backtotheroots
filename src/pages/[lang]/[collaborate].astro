@@ -15,6 +15,7 @@ const { lang } = Astro.props;
 const page = await getEntry('pages', 'collaborate');
 if (!page) throw new Error('Falta src/content/pages/collaborate.json');
 const t = usePageText(page.data, 'collaborate', lang);
+const ecosystemsLogo = usePageImage(page.data, 'ecosystems.image');
 
 const partners = (await getCollection('partners')).sort((a, b) => a.data.es.order - b.data.es.order);
 const site = await getEntry('config', 'site');
@@ -59,7 +60,7 @@ const DOWNLOAD_ICON =
     eyebrow={t('hero.eyebrow')}
     title={t('hero.h1')}
     text={t('hero.p')}
-    image={usePageImage(page.data, 'collaborate', 'hero.image')}
+    image={usePageImage(page.data, 'hero.image')}
   />
 
   <section class="section" aria-labelledby="help-h">
@@ -125,9 +126,11 @@ const DOWNLOAD_ICON =
   <section class="section" aria-labelledby="ecosys-h">
     <div class="wrap">
       <div class="ecosys reveal">
-        <div class="ecosys__logo">
-          <Image src={usePageImage(page.data, 'collaborate', 'ecosystems.image')} alt={t('ecosystems.imageAlt')} widths={[220, 250, 500]} sizes="250px" />
-        </div>
+        {ecosystemsLogo && (
+          <div class="ecosys__logo">
+            <Image src={ecosystemsLogo} alt={t('ecosystems.imageAlt')} widths={[220, 250, 500]} sizes="250px" />
+          </div>
+        )}
         <div class="ecosys__body">
           <span class="eyebrow">{t('ecosystems.eyebrow')}</span>
           <h2 id="ecosys-h">{t('ecosystems.h2')}</h2>

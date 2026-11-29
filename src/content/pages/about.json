@@ -3,11 +3,13 @@
     "learn": {
       "toolkitSub": "Gamificación y educación ambiental",
       "workshopsP": "Ofrecemos talleres de educación ambiental y expresión artística, adaptados a cada grupo y espacio.",
-      "chip1": "Compostaje",
-      "chip2": "Agroecología",
-      "chip3": "Elaboración de jabón",
-      "chip4": "Fermentados",
-      "chip5": "Limpieza de residuos",
+      "workshops": [
+        "Compostaje",
+        "Agroecología",
+        "Elaboración de jabón",
+        "Fermentados",
+        "Limpieza de residuos"
+      ],
       "eyebrow": "Recursos y talleres",
       "workshopsTitle": "Aprende haciendo",
       "ctaBtn": "Contáctanos",
@@ -16,7 +18,8 @@
       "toolkitCta": "Descarga el toolkit",
       "toolkitTitle": "The Green Playground",
       "toolkitTag": "Recurso educativo",
-      "ctaText": "¿Quieres realizar un taller?"
+      "ctaText": "¿Quieres realizar un taller?",
+      "toolkitUrl": "https://www.salto-youth.net/tools/toolbox/tool/the-green-playground-toolkit.5875"
     },
     "impact": {
       "stat1n": "Desde 2020",
@@ -111,11 +114,13 @@
     "learn": {
       "toolkitSub": "Gamificació i educació ambiental",
       "workshopsP": "Oferim tallers d'educació ambiental i expressió artística, adaptats a cada grup i espai.",
-      "chip1": "Compostatge",
-      "chip2": "Agroecologia",
-      "chip3": "Elaboració de sabó",
-      "chip4": "Fermentats",
-      "chip5": "Neteja de residus",
+      "workshops": [
+        "Compostatge",
+        "Agroecologia",
+        "Elaboració de sabó",
+        "Fermentats",
+        "Neteja de residus"
+      ],
       "eyebrow": "Recursos i tallers",
       "workshopsTitle": "Aprèn fent",
       "ctaBtn": "Contacta'ns",
@@ -184,11 +189,13 @@
     "learn": {
       "toolkitSub": "Gamification and environmental education",
       "workshopsP": "We offer environmental-education and artistic-expression workshops, tailored to each group and space.",
-      "chip1": "Composting",
-      "chip2": "Agroecology",
-      "chip3": "Soap making",
-      "chip4": "Fermentation",
-      "chip5": "Waste clean-ups",
+      "workshops": [
+        "Composting",
+        "Agroecology",
+        "Soap making",
+        "Fermentation",
+        "Waste clean-ups"
+      ],
       "eyebrow": "Resources and workshops",
       "workshopsTitle": "Learn by doing",
       "ctaBtn": "Contact us",
