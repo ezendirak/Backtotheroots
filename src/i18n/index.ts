@@ -41,6 +41,12 @@ export const PAGES = [
 ] as const;
 export type PageId = (typeof PAGES)[number];
 
+/**
+ * Páginas que no deben salir en buscadores. La de gracias solo tiene sentido
+ * después de enviar el formulario: se queda fuera del sitemap y lleva `noindex`.
+ */
+export const NOINDEX: readonly PageId[] = ['thanks'];
+
 /** Páginas con URL propia. La portada es la raíz del idioma y no lleva slug. */
 export type InnerPageId = Exclude<PageId, 'home'>;
 

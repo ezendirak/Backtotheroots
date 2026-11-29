@@ -12,6 +12,7 @@ const t = useTranslations(lang);
 /* Correo y redes salen de Ajustes (src/content/config/site.json), como en
    contacto: así la ONG los cambia desde el panel y el pie no se queda atrás. */
 const site = await getEntry('config', 'site');
+if (!site) throw new Error('Falta src/content/config/site.json');
 
 const EXPLORE = [
   { page: 'about', key: 'common.nav.about' },
