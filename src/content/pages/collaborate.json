@@ -7,7 +7,8 @@
     "hero": {
       "eyebrow": "Cómo colaborar",
       "h1": "Conéctate a nuestro micelio",
-      "p": "El micelio une, nutre y hace crecer todo lo que toca. Nosotros creemos en esa misma fuerza: personas conectadas que generan oportunidades. Seas quien seas, siempre hay una manera de formar parte de esta red y hacerla crecer."
+      "p": "El micelio une, nutre y hace crecer todo lo que toca. Nosotros creemos en esa misma fuerza: personas conectadas que generan oportunidades. Seas quien seas, siempre hay una manera de formar parte de esta red y hacerla crecer.",
+      "image": "../../assets/img/vater-seco.jpg"
     },
     "help": {
       "c3p": "Suma tu tiempo y talento a nuestras actividades de educación ambiental y expresión artística.",
@@ -39,7 +40,9 @@
       "eyebrow": "Expandiendo la red",
       "h2": "ECOSystems: creciendo en comunidad",
       "p1": "Formamos parte de [ECOSystems](https://opencommunities.eu/), una iniciativa europea que une jóvenes, comunidades y organizaciones para promover la sostenibilidad, la inclusión y la educación ambiental. \\\n\\\nConsulta los resultados del proyecto [aquí.](https://ecosystems.gaiaeducation.org/index.html)",
-      "p2": "Un espacio para compartir aprendizajes, crear conexiones y descubrir nuevas formas de cuidar nuestro entorno desde la participación y la acción colectiva."
+      "p2": "Un espacio para compartir aprendizajes, crear conexiones y descubrir nuevas formas de cuidar nuestro entorno desde la participación y la acción colectiva.",
+      "image": "../../assets/img/ecosystems-logo.png",
+      "imageAlt": "Logo de ECOSystems"
     },
     "give": {
       "eyebrow": "Apóyanos",

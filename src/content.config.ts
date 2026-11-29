@@ -229,22 +229,31 @@ const config = defineCollection({
    plantilla al leerlo: si falta, el build falla (ver `usePageText` en
    src/lib/content.ts).
 --------------------------------------------------------------------------- */
-const secciones = z.record(z.string(), z.record(z.string(), z.string()));
-/* En catalán e inglés, un texto vacío se descarta y sale el castellano. */
-const seccionesTraducidas = z.preprocess(
-  (valor) =>
-    typeof valor === 'object' && valor !== null
-      ? Object.fromEntries(Object.entries(valor).map(([k, v]) => [k, sinVacios(v)]))
-      : valor,
-  secciones.optional()
-);
 const pages = defineCollection({
   loader: carpeta('pages'),
-  schema: z.object({
-    es: secciones,
-    ca: seccionesTraducidas,
-    en: seccionesTraducidas,
-  }),
+  schema: ({ image }) => {
+    /* Cada sección es una bolsa de textos. La única excepción es `image`: una
+       foto subida desde el panel (el fondo de la cabecera, la foto de un
+       bloque), que pasa por el optimizador de Astro como el resto. No se
+       traduce, así que solo existe en castellano (ver `usePageImage`). */
+    const secciones = z.record(
+      z.string(),
+      z.object({ image: vacio(image().optional()) }).catchall(z.string())
+    );
+    /* En catalán e inglés, un texto vacío se descarta y sale el castellano. */
+    const seccionesTraducidas = z.preprocess(
+      (valor) =>
+        typeof valor === 'object' && valor !== null
+          ? Object.fromEntries(Object.entries(valor).map(([k, v]) => [k, sinVacios(v)]))
+          : valor,
+      secciones.optional()
+    );
+    return z.object({
+      es: secciones,
+      ca: seccionesTraducidas,
+      en: seccionesTraducidas,
+    });
+  },
 });
 
 export const collections = {

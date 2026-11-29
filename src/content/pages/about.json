@@ -43,7 +43,9 @@
       "v2": "Inclusión",
       "v3": "Creatividad",
       "v4": "Europa",
-      "v5": "Naturaleza"
+      "v5": "Naturaleza",
+      "image": "../../assets/img/ecoexperiences.jpg",
+      "imageAlt": "Jóvenes de Back to the Roots en una actividad de conexión con la naturaleza"
     },
     "cta": {
       "h2": "¿Quieres formar parte del equipo?",
@@ -64,7 +66,8 @@
     "hero": {
       "eyebrow": "Quiénes somos",
       "h1": "Una comunidad que crece desde la raíz",
-      "p": "Educadores, artistas y ambientalistas que empoderan a la juventud europea para transformar sus comunidades."
+      "p": "Educadores, artistas y ambientalistas que empoderan a la juventud europea para transformar sus comunidades.",
+      "image": "../../assets/img/reaction.jpg"
     },
     "seo": {
       "title": "Sobre nosotras · Equipo y misión · Back to the Roots",

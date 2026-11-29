@@ -1,11 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
-import shining from '../../assets/img/shining.jpg';
 import PageHero from '../../components/PageHero.astro';
 import Base from '../../layouts/Base.astro';
 import { pathsFor, type Locale } from '../../i18n';
-import { localize, usePageText } from '../../lib/content';
+import { localize, usePageImage, usePageText } from '../../lib/content';
 
 export const getStaticPaths = () => pathsFor('opportunities');
 
@@ -41,7 +40,7 @@ const FACT_ICONS = [
     eyebrow={t('hero.eyebrow')}
     title={t('hero.h1')}
     text={t('hero.p')}
-    image={shining}
+    image={usePageImage(page.data, 'opportunities', 'hero.image')}
   />
 
   {

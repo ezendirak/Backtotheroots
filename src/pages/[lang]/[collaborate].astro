@@ -1,13 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
-import ecosystemsLogo from '../../assets/img/ecosystems-logo.png';
-import vaterSeco from '../../assets/img/vater-seco.jpg';
 import PageHero from '../../components/PageHero.astro';
 import PartnerGrid from '../../components/PartnerGrid.astro';
 import Base from '../../layouts/Base.astro';
 import { localePath, pathsFor, type Locale } from '../../i18n';
-import { conEnlaces, usePageText } from '../../lib/content';
+import { conEnlaces, usePageImage, usePageText } from '../../lib/content';
 
 export const getStaticPaths = () => pathsFor('collaborate');
 
@@ -61,7 +59,7 @@ const DOWNLOAD_ICON =
     eyebrow={t('hero.eyebrow')}
     title={t('hero.h1')}
     text={t('hero.p')}
-    image={vaterSeco}
+    image={usePageImage(page.data, 'collaborate', 'hero.image')}
   />
 
   <section class="section" aria-labelledby="help-h">
@@ -128,7 +126,7 @@ const DOWNLOAD_ICON =
     <div class="wrap">
       <div class="ecosys reveal">
         <div class="ecosys__logo">
-          <Image src={ecosystemsLogo} alt="Logo de ECOSystems" widths={[220, 250, 500]} sizes="250px" />
+          <Image src={usePageImage(page.data, 'collaborate', 'ecosystems.image')} alt={t('ecosystems.imageAlt')} widths={[220, 250, 500]} sizes="250px" />
         </div>
         <div class="ecosys__body">
           <span class="eyebrow">{t('ecosystems.eyebrow')}</span>

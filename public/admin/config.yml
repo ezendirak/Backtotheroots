@@ -556,6 +556,18 @@ collections:
               - { name: h2, label: Titular, widget: string, i18n: true }
               - { name: p, label: Texto, widget: text, i18n: true }
               - { name: cta, label: Texto del botón, widget: string, i18n: true }
+              - name: image
+                label: Imagen
+                widget: image
+                choose_url: false
+                hint: La foto al lado del texto.
+              - name: imageAlt
+                label: Descripción de la imagen
+                widget: string
+                i18n: true
+                hint: >-
+                  Qué se ve en la imagen. No se lee en pantalla: lo usan los lectores de
+                  pantalla de las personas ciegas.
           - name: doing
             label: 'Bloque «Qué hacemos»'
             widget: object
@@ -620,6 +632,13 @@ collections:
               - { name: eyebrow, label: Antetítulo, widget: string, i18n: true }
               - { name: h1, label: Titular, widget: string, i18n: true }
               - { name: p, label: Entradilla, widget: text, i18n: true }
+              - name: image
+                label: Imagen de fondo
+                widget: image
+                choose_url: false
+                hint: >-
+                  La foto de fondo de la cabecera. Se ve oscurecida bajo el texto, así
+                  que mejor una foto con ambiente que una con detalles pequeños.
           - name: mission
             label: 'Bloque «Quiénes somos»'
             widget: object
@@ -639,6 +658,18 @@ collections:
               - { name: v3, label: Valor 3, widget: string, i18n: true }
               - { name: v4, label: Valor 4, widget: string, i18n: true }
               - { name: v5, label: Valor 5, widget: string, i18n: true }
+              - name: image
+                label: Imagen
+                widget: image
+                choose_url: false
+                hint: La foto al lado del texto.
+              - name: imageAlt
+                label: Descripción de la imagen
+                widget: string
+                i18n: true
+                hint: >-
+                  Qué se ve en la imagen. No se lee en pantalla: lo usan los lectores de
+                  pantalla de las personas ciegas.
           - name: doing
             label: 'Bloque «Qué hacemos»'
             widget: object
@@ -739,6 +770,13 @@ collections:
               - { name: eyebrow, label: Antetítulo, widget: string, i18n: true }
               - { name: h1, label: Titular, widget: string, i18n: true }
               - { name: p, label: Entradilla, widget: text, i18n: true }
+              - name: image
+                label: Imagen de fondo
+                widget: image
+                choose_url: false
+                hint: >-
+                  La foto de fondo de la cabecera. Se ve oscurecida bajo el texto, así
+                  que mejor una foto con ambiente que una con detalles pequeños.
           - name: section
             label: Encabezado del listado
             widget: object
@@ -788,6 +826,13 @@ collections:
               - { name: eyebrow, label: Antetítulo, widget: string, i18n: true }
               - { name: h1, label: Titular, widget: string, i18n: true }
               - { name: p, label: Entradilla, widget: text, i18n: true }
+              - name: image
+                label: Imagen de fondo
+                widget: image
+                choose_url: false
+                hint: >-
+                  La foto de fondo de la cabecera. Se ve oscurecida bajo el texto, así
+                  que mejor una foto con ambiente que una con detalles pequeños.
           - name: card
             label: Botones de la ficha
             widget: object
@@ -836,6 +881,13 @@ collections:
               - { name: eyebrow, label: Antetítulo, widget: string, i18n: true }
               - { name: h1, label: Titular, widget: string, i18n: true }
               - { name: p, label: Entradilla, widget: text, i18n: true }
+              - name: image
+                label: Imagen de fondo
+                widget: image
+                choose_url: false
+                hint: >-
+                  La foto de fondo de la cabecera. Se ve oscurecida bajo el texto, así
+                  que mejor una foto con ambiente que una con detalles pequeños.
           - name: help
             label: 'Bloque «Cómo ayudar»'
             widget: object
@@ -901,6 +953,18 @@ collections:
                 hint: >-
                   Para poner un enlace, selecciona las palabras y pulsa el botón del
                   eslabón de la barra.
+              - name: image
+                label: Imagen
+                widget: image
+                choose_url: false
+                hint: El logo de ECOSystems, a la izquierda del texto.
+              - name: imageAlt
+                label: Descripción de la imagen
+                widget: string
+                i18n: true
+                hint: >-
+                  Qué se ve en la imagen. No se lee en pantalla: lo usan los lectores de
+                  pantalla de las personas ciegas.
           - name: give
             label: Bloque de donaciones
             widget: object

@@ -161,6 +161,8 @@ Campos mínimos por colección:
 - **team**: `name`, `role` (por idioma), `bio` (por idioma), `photo?`, `lead` (bool)
 - **gallery**: `image` (fichero subido), `instagramUrl`, `alt`
 - **config**: emails, redes sociales, textos del footer
+- **pages**: textos por sección y, donde la hay, la foto de la sección (`image`, sin
+  traducir, con su `imageAlt` traducible). Se lee con `usePageImage()`
 
 ---
 
@@ -781,3 +783,10 @@ desde el panel.
 - **Logo de cabecera, pie y favicon**: el logo sin las letras, sacado de `logo-full.png`
   conservando solo el dibujo conectado a la semilla y las hojas (`logo-seed.png`,
   `favicon.png`). La imagen para compartir mantiene el logo completo.
+- **Las fotos de las páginas se cambian desde el panel.** Los fondos de cabecera de
+  Nosotras, Proyectos, Oportunidades y Colabora, la foto de «Quiénes somos» en la
+  portada, la de la misión en Nosotras y el logo de ECOSystems estaban importados en las
+  plantillas, contra la regla de oro de §3. Ahora son el campo `image` de su sección en
+  `pages/*.json`. Los textos alternativos de esas fotos estaban escritos a mano y solo en
+  castellano; pasan a `imageAlt`, traducible. El logo de la portada sigue en la plantilla:
+  es la marca, no contenido.

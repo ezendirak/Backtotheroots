@@ -7,7 +7,8 @@
     "hero": {
       "eyebrow": "Proyectos",
       "h1": "Los frutos de nuestro trabajo",
-      "p": "Cada proyecto es el resultado de la colaboración, el compromiso y la ilusión compartida. Iniciativas que promocionan la expresión artística, promueven la educación ambiental, recuperan saberes tradicionales y generan soluciones sostenibles para las personas, el territorio y el futuro."
+      "p": "Cada proyecto es el resultado de la colaboración, el compromiso y la ilusión compartida. Iniciativas que promocionan la expresión artística, promueven la educación ambiental, recuperan saberes tradicionales y generan soluciones sostenibles para las personas, el territorio y el futuro.",
+      "image": "../../assets/img/hero-nature.jpg"
     },
     "section": {
       "eyebrow": "Algunos resultados",

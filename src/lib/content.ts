@@ -25,7 +25,7 @@ export function localize<T extends object>(data: Traducible<T>, lang: Locale): T
   return salida;
 }
 
-type Secciones = Record<string, Record<string, string>>;
+type Secciones = Record<string, Record<string, unknown>>;
 
 /**
  * Lector de los textos de una página, ya atado a su idioma:
@@ -53,11 +53,25 @@ export function usePageText(
     }
 
     const value = traducido?.[section]?.[field] ?? data.es[section]?.[field];
-    if (value === undefined) {
+    if (typeof value !== 'string') {
       throw new Error(`Falta el texto "${path}" en src/content/pages/${id}.json`);
     }
     return value;
   };
+}
+
+/**
+ * La foto de una sección de una página (`hero.image`, `who.image`…). Las fotos
+ * no se traducen: se leen siempre del castellano. Si falta, el build falla en
+ * vez de publicar un hueco; el panel la marca como obligatoria.
+ */
+export function usePageImage(data: Traducible<Secciones>, id: string, path: string): ImageMetadata {
+  const [section, field] = path.split('.');
+  const value = section && field ? data.es[section]?.[field] : undefined;
+  if (typeof value !== 'object' || value === null || !('src' in value)) {
+    throw new Error(`Falta la imagen "${path}" en src/content/pages/${id}.json`);
+  }
+  return value as ImageMetadata;
 }
 
 /**
