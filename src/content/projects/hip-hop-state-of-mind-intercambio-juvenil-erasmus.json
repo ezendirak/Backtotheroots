@@ -21,10 +21,22 @@
     "title": "Intercanvi juvenil - Hip hop state of Mind",
     "tag": "Arte, Hip hop",
     "description": "Del 19 al 28 d’abril de 2026, La Cremallera, a Ribes de Freser va acollir l’intercanvi juvenil on vam compartir tallers, música, dansa, art urbà, activitats interculturals i molts moments de convivència, utilitzant la cultura Hip Hop com a eina d’expressió, creativitat, inclusió i connexió entre joves de diferents països",
-    "stats": []
+    "stats": [
+      {
+        "value": "5",
+        "label": "Songs created"
+      }
+    ]
   },
   "en": {
     "title": "Youth exchange - Hip hop state of Mind",
-    "tag": "arte, hip hop"
+    "tag": "arte, hip hop",
+    "description": "From April 19 to 28, 2026, La Cremallera in Ribes de Freser hosted an exchange were we  exchanged workshops, music, dance, urban art, intercultural activities, and plenty of shared experiences. All using Hip Hop culture as a tool for expression, creativity, inclusion, and connection among young people from different countries.",
+    "stats": [
+      {
+        "value": "5",
+        "label": "Songs created"
+      }
+    ]
   }
 }
