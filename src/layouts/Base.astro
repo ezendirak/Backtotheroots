@@ -35,7 +35,7 @@ const image = new URL(ogImage ?? '/assets/img/logo-icon.png', Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/assets/img/logo-icon.png" />
+    <link rel="icon" href="/assets/img/favicon.png" type="image/png" />
     {canonical && <link rel="canonical" href={canonical} />}
     {(!page || NOINDEX.includes(page)) && <meta name="robots" content="noindex" />}
 
