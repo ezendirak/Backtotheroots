@@ -22,7 +22,7 @@ const carpeta = (nombre: string) => glob({ pattern: '**/*.json', base: `./src/co
  * fuera del idioma por defecto.
  */
 function traducible<C extends z.ZodRawShape, T extends z.ZodRawShape>(compartido: C, traducido: T) {
-  const otroIdioma = z.object(traducido).partial().optional();
+  const otroIdioma = z.preprocess(sinVacios, z.object(traducido).partial().optional());
   return z.object({
     es: z.object({ ...compartido, ...traducido }),
     ca: otroIdioma,
@@ -59,14 +59,24 @@ const punto = z.string().transform((valor, ctx) => {
 });
 
 /**
- * Un número de un campo del panel. Cuando una editora vacía un campo
- * `widget: number`, Decap no lo borra: guarda `""`. Sin esto, ese texto vacío
- * no pasa como número y rompe el build, y con él cada publicación posterior
- * (le pasó a «Reaction» el 2 de octubre de 2026). Vacío equivale a no haberlo
- * rellenado, así que se trata igual que si el campo no estuviera.
+ * Un campo opcional del panel. Cuando una editora vacía un campo, Decap no lo
+ * borra: guarda `""`. Para un número eso rompe el build, y con él cada
+ * publicación posterior (le pasó a «Reaction» el 2 de octubre de 2026); para
+ * un texto o un enlace opcional deja un hueco en la página o, si es una URL,
+ * también rompe el build. Vacío equivale a no haberlo rellenado.
  */
-const numero = <T extends z.ZodType>(esquema: T) =>
+const vacio = <T extends z.ZodType>(esquema: T) =>
   z.preprocess((valor) => (valor === '' ? undefined : valor), esquema);
+
+/**
+ * Lo mismo para un idioma entero que no es el castellano: un campo vacío en
+ * catalán o inglés se descarta, y en la página sale el castellano en su lugar
+ * (CLAUDE.md §7: nunca en blanco).
+ */
+function sinVacios(valor: unknown): unknown {
+  if (typeof valor !== 'object' || valor === null || Array.isArray(valor)) return valor;
+  return Object.fromEntries(Object.entries(valor).filter(([, v]) => v !== ''));
+}
 
 /* ---------------------------------------------------------------------------
    Colaboradores — alimentan el mapa, la lista de chips y el panel lateral.
@@ -84,7 +94,7 @@ const partners = defineCollection({
       color: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Usa un color en formato #rrggbb'),
       /* Iniciales que se ven dentro del círculo mientras no haya logo. */
       initials: z.string().min(1).max(3),
-      order: numero(z.number().default(99)),
+      order: vacio(z.number().default(99)),
     },
     {
       place: z.string(),
@@ -105,19 +115,19 @@ const projects = defineCollection({
       youtubeId: z.string().min(5),
       /* Línea pequeña sobre el título: "EFFIC · Ribes de Freser 2024". */
       meta: z.string(),
-      date: z.string().optional(),
+      date: vacio(z.string().optional()),
       /* Se muestra también en la portada. */
       featured: z.boolean().default(false),
       /* Orden dentro de la portada, que no es el de /proyectos. */
-      homeOrder: numero(z.number().optional()),
-      order: numero(z.number().default(99)),
+      homeOrder: vacio(z.number().optional()),
+      order: vacio(z.number().default(99)),
     },
     {
       title: z.string(),
       tag: z.string(),
       description: z.string(),
       /* Versión corta para la tarjeta de la portada. */
-      summary: z.string().optional(),
+      summary: vacio(z.string().optional()),
       /* La cifra no se traduce, pero viaja con la etiqueta: Decap guarda la
          lista entera por idioma, no campo a campo. */
       stats: z
@@ -143,22 +153,22 @@ const opportunities = defineCollection({
         title: z.string(),
         status: z.enum(['abierta', 'cerrada']),
         poster: image(),
-        signupUrl: z.url().optional(),
-        infopackUrl: z.url().optional(),
-        order: numero(z.number().default(99)),
+        signupUrl: vacio(z.url().optional()),
+        infopackUrl: vacio(z.url().optional()),
+        order: vacio(z.number().default(99)),
       },
       {
         /* Etiqueta sobre el cartel: "Inscripciones abiertas". */
-        flag: z.string().optional(),
+        flag: vacio(z.string().optional()),
         posterAlt: z.string(),
         where: z.string(),
         summary: z.string(),
         /* Versiones cortas para la tarjeta de la portada. */
-        whereShort: z.string().optional(),
-        summaryShort: z.string().optional(),
+        whereShort: vacio(z.string().optional()),
+        summaryShort: vacio(z.string().optional()),
         facts: z.array(z.string()).default([]),
-        findLabel: z.string().optional(),
-        findText: z.string().optional(),
+        findLabel: vacio(z.string().optional()),
+        findText: vacio(z.string().optional()),
       }
     ),
 });
@@ -171,8 +181,8 @@ const archive = defineCollection({
   loader: carpeta('archive'),
   schema: z.object({
     title: z.string(),
-    year: numero(z.number().optional()),
-    order: numero(z.number().default(99)),
+    year: vacio(z.number().optional()),
+    order: vacio(z.number().default(99)),
   }),
 });
 
@@ -185,16 +195,16 @@ const team = defineCollection({
     traducible(
       {
         name: z.string(),
-        photo: image().optional(),
+        photo: vacio(image().optional()),
         /* Dibujo que acompaña a quien no tiene foto. */
         icon: z.enum(['leaf', 'music', 'sprout']).default('leaf'),
         lead: z.boolean().default(false),
-        order: numero(z.number().default(99)),
+        order: vacio(z.number().default(99)),
       },
       {
         role: z.string(),
         bio: z.string(),
-        photoAlt: z.string().optional(),
+        photoAlt: vacio(z.string().optional()),
       }
     ),
 });
@@ -210,8 +220,8 @@ const gallery = defineCollection({
       {
         image: image(),
         instagramUrl: z.url().startsWith('https://www.instagram.com/'),
-        credit: z.string().optional(),
-        order: numero(z.number().default(99)),
+        credit: vacio(z.string().optional()),
+        order: vacio(z.number().default(99)),
       },
       {
         alt: z.string(),
@@ -248,12 +258,20 @@ const config = defineCollection({
    src/lib/content.ts).
 --------------------------------------------------------------------------- */
 const secciones = z.record(z.string(), z.record(z.string(), z.string()));
+/* En catalán e inglés, un texto vacío se descarta y sale el castellano. */
+const seccionesTraducidas = z.preprocess(
+  (valor) =>
+    typeof valor === 'object' && valor !== null
+      ? Object.fromEntries(Object.entries(valor).map(([k, v]) => [k, sinVacios(v)]))
+      : valor,
+  secciones.optional()
+);
 const pages = defineCollection({
   loader: carpeta('pages'),
   schema: z.object({
     es: secciones,
-    ca: secciones.optional(),
-    en: secciones.optional(),
+    ca: seccionesTraducidas,
+    en: seccionesTraducidas,
   }),
 });
 

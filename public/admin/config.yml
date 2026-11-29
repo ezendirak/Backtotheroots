@@ -206,7 +206,10 @@ collections:
   - name: opportunities
     label: Oportunidades
     label_singular: Oportunidad
-    description: Las convocatorias abiertas, con su cartel y sus datos.
+    description: >-
+      Las convocatorias abiertas, con su cartel y sus datos. El titular grande y el
+      texto que van encima del cartel no están aquí: están en «Textos de las páginas»
+      → «Oportunidades (textos de la página)» → «Encabezado de la convocatoria».
     folder: src/content/opportunities
     extension: json
     format: json
@@ -781,13 +784,17 @@ collections:
               - { name: h1, label: Titular, widget: string, i18n: true }
               - { name: p, label: Entradilla, widget: text, i18n: true }
           - name: section
-            label: Encabezado de la convocatoria
+            label: Encabezado de la convocatoria (encima del cartel)
             widget: object
             i18n: true
             fields:
               - { name: eyebrow, label: Antetítulo, widget: string, i18n: true }
-              - { name: h2, label: Titular, widget: string, i18n: true }
-              - { name: p, label: Entradilla, widget: text, i18n: true }
+              - name: h2
+                label: Titular
+                widget: string
+                i18n: true
+                hint: El titular grande sobre el cartel. Al cambiar de convocatoria, cámbialo también aquí.
+              - { name: p, label: Entradilla, widget: text, i18n: true, hint: El texto bajo ese titular. }
           - name: card
             label: Botones de la ficha
             widget: object
