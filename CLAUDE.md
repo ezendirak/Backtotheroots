@@ -464,7 +464,7 @@ bloquea el cierre de la fase 5.
 | Biografía de Gisela Saló | Colección `team`. Hoy dice "Biografía en camino" | Pendiente |
 | PDF del PIF | `/colabora`. Hoy el botón "Descargar PIF" es un `mailto:`, no un PDF | Pendiente, a futuro |
 | Correo de la ONG en el dominio nuevo | `info@backtotheroots.cat` con Google Workspace for Nonprofits | **Hecho** (29 nov 2026). Falta comprobar SPF, DKIM y DMARC (§16) |
-| Access key de Web3Forms | Formulario de contacto. Se genera en web3forms.com con el email de la ONG y llega por correo. **Va después del buzón**, o la key queda atada a una dirección provisional | Pendiente |
+| Access key de Web3Forms | Formulario de contacto. Generada con `info@backtotheroots.cat` | **Hecho** (29 nov 2026). Va en `[contact].astro` |
 | Logos de las entidades colaboradoras | Sustituir los círculos de color del mapa | A futuro |
 | Traducción de los títulos y descripciones SEO | `pages/*.json`, campo `seo`. Solo existen en castellano; las versiones CA y EN caen al castellano y eso les resta posicionamiento | Pendiente |
 | Titular y botón de la página de gracias | Textos nuevos: "¡Gracias!" y "Volver al inicio", con sus versiones CA y EN. El cuerpo sí reutiliza el mensaje de confirmación que ya existía traducido | Pendiente de confirmar |
@@ -735,11 +735,13 @@ desde el panel.
     notificación por email de deploys fallidos, dirigida a `info@backtotheroots.cat`.
 - **El token de GitHub de DecapBridge caducó** sin que nadie lo notara. Mientras está
   caducado el panel no guarda. Se renueva en GitHub (fine-grained, solo este repositorio,
-  Contents lectura y escritura) y se pega en la ficha del sitio en DecapBridge. **Anotar
-  aquí la fecha de caducidad del token vigente:** _pendiente_.
+  Contents lectura y escritura) y se pega en la ficha del sitio en DecapBridge. El token vigente
+  (renovado el 29 de noviembre de 2026) **no caduca**.
 - **El pie leía correo y redes escritos a mano** (un TODO de la fase 2 que nunca se cerró),
   así que cambiar el correo en Ajustes no llegaba al pie. Ahora `Footer.astro` lee de
   `config/site.json`, como el resto de páginas. Cumple la regla de oro de §3.
 - **Correo nuevo, `info@backtotheroots.cat`**, ya en contenido y pie. La ONG lo cambió
   ella misma desde el panel en Ajustes y en los mensajes de error ES y CA.
+- **El formulario de contacto ya envía**: access key de Web3Forms puesta, POST nativo con
+  `redirect` a la página de gracias de cada idioma.
 - **Antes de trabajar en local, `git pull`.** El panel publica en `main` directamente.

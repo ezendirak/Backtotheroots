@@ -85,11 +85,12 @@ const SOCIAL_ICONS: Record<string, string> = {
           }
         </div>
 
-        {/* El envío se conecta a Web3Forms en la fase 5, cuando la ONG facilite
-            su access key. Hasta entonces el formulario se ve pero no envía:
-            está anotado en CLAUDE.md §11. */}
+        {/* Web3Forms reenvía cada mensaje a info@backtotheroots.cat. La access
+            key es pública por diseño: solo permite enviar a ese correo, así que
+            va en el HTML (CLAUDE.md §4). Se gestiona en web3forms.com con ese
+            mismo correo. */}
         <form class="form reveal" id="cform" method="POST" action="https://api.web3forms.com/submit" novalidate>
-          <input type="hidden" name="access_key" value="" />
+          <input type="hidden" name="access_key" value="a934895d-8dad-4d79-9ec3-d102f84fdb7e" />
           <input type="hidden" name="redirect" value={new URL(localePath(lang, 'thanks'), Astro.site).href} />
           <p class="hp-field" aria-hidden="true">
             <label>
