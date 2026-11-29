@@ -7,8 +7,7 @@
     "hero": {
       "eyebrow": "Cómo colaborar",
       "h1": "Conéctate a nuestro micelio",
-      "p": "El micelio une, nutre y hace crecer todo lo que toca. Nosotros creemos en esa misma fuerza: personas conectadas que generan oportunidades. Seas quien seas, siempre hay una manera de formar parte de esta red y hacerla crecer.",
-      "image": "../../assets/img/vater-seco.jpg"
+      "p": "El micelio une, nutre y hace crecer todo lo que toca. Nosotros creemos en esa misma fuerza: personas conectadas que generan oportunidades. Seas quien seas, siempre hay una manera de formar parte de esta red y hacerla crecer."
     },
     "help": {
       "c3p": "Suma tu tiempo y talento a nuestras actividades de educación ambiental y expresión artística.",
@@ -39,10 +38,8 @@
     "ecosystems": {
       "eyebrow": "Expandiendo la red",
       "h2": "ECOSystems: creciendo en comunidad",
-      "p1": "Formamos parte de [ECOSystems](https://opencommunities.eu/), una iniciativa europea que une jóvenes, comunidades y organizaciones para promover la sostenibilidad, la inclusión y la educación ambiental. \\\n\\\nConsulta los resultados del proyecto [aquí.](https://ecosystems.gaiaeducation.org/index.html)",
-      "p2": "Un espacio para compartir aprendizajes, crear conexiones y descubrir nuevas formas de cuidar nuestro entorno desde la participación y la acción colectiva.",
-      "image": "../../assets/img/ecosystems-logo.png",
-      "imageAlt": "Logo de ECOSystems"
+      "p1": "Formamos parte de [ECOSystems](https://opencommunities.eu/), una iniciativa europea que une jóvenes, comunidades y organizaciones para promover la sostenibilidad, la inclusión y la educación ambiental.",
+      "p2": "Consulta los resultados del proyecto [aquí.](https://ecosystems.gaiaeducation.org/index.html)"
     },
     "give": {
       "eyebrow": "Apóyanos",
@@ -88,8 +85,8 @@
     "ecosystems": {
       "eyebrow": "Expandint la xarxa",
       "h2": "ECOSystems: creixent en comunitat",
-      "p1": "Formem part d'[ECOSystems](https://ecosystems.gaiaeducation.org/index.html), una iniciativa europea que uneix joves, comunitats i organitzacions per promoure la sostenibilitat, la inclusió i l'educació ambiental.\n\nConsulta els resultats del projecte [aqui.](https://ecosystems.gaiaeducation.org/index.html)",
-      "p2": "Un espai per compartir aprenentatges, crear connexions i descobrir noves formes de tenir cura del nostre entorn des de la participació i l'acció col·lectiva."
+      "p1": "Formem part d'[ECOSystems](https://ecosystems.gaiaeducation.org/index.html), una iniciativa europea que uneix joves, comunitats i organitzacions per promoure la sostenibilitat, la inclusió i l'educació ambiental.",
+      "p2": "Consulta els resultats del projecte [aqui.](https://ecosystems.gaiaeducation.org/index.html)"
     },
     "give": {
       "eyebrow": "Dóna'ns suport",
