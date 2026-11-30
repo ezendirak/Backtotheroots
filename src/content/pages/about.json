@@ -3,6 +3,9 @@
     "learn": {
       "toolkitSub": "Gamificación y educación ambiental",
       "workshopsP": "Ofrecemos talleres de educación ambiental y expresión artística, adaptados a cada grupo y espacio.",
+      "eyebrow": "Recursos y talleres",
+      "workshopsTitle": "Aprende haciendo",
+      "ctaBtn": "Contáctanos",
       "workshops": [
         "Compostaje",
         "Agroecología",
@@ -10,16 +13,13 @@
         "Fermentados",
         "Limpieza de residuos"
       ],
-      "eyebrow": "Recursos y talleres",
-      "workshopsTitle": "Aprende haciendo",
-      "ctaBtn": "Contáctanos",
       "workshopsTag": "Talleres",
+      "toolkitUrl": "https://www.salto-youth.net/tools/toolbox/tool/the-green-playground-toolkit.5875",
       "toolkitP": "Descarga nuestro último recurso educativo: un toolkit para llevar la gamificación y la educación ambiental a cualquier aula o espacio al aire libre.",
       "toolkitCta": "Descarga el toolkit",
       "toolkitTitle": "The Green Playground",
       "toolkitTag": "Recurso educativo",
-      "ctaText": "¿Quieres realizar un taller?",
-      "toolkitUrl": "https://www.salto-youth.net/tools/toolbox/tool/the-green-playground-toolkit.5875"
+      "ctaText": "¿Quieres realizar un taller?"
     },
     "impact": {
       "stat1n": "Desde 2020",
@@ -42,13 +42,13 @@
       "p3": "A través de proyectos nacionales y europeos, combinamos el aprendizaje, la creatividad y la participación juvenil en ámbitos como el cine, el teatro y la música, porque creemos que el arte es un lenguaje universal capaz de inspirar, unir personas y transformar realidades.",
       "eyebrow": "Nuestra misión",
       "h2": "Volver a lo esencial",
+      "imageAlt": "Jóvenes de Back to the Roots en una actividad de conexión con la naturaleza",
+      "image": "../../assets/img/ecoexperiences.jpg",
       "v1": "Sostenibilidad",
       "v2": "Inclusión",
       "v3": "Creatividad",
       "v4": "Europa",
-      "v5": "Naturaleza",
-      "image": "../../assets/img/ecoexperiences.jpg",
-      "imageAlt": "Jóvenes de Back to the Roots en una actividad de conexión con la naturaleza"
+      "v5": "Naturaleza"
     },
     "cta": {
       "h2": "¿Quieres formar parte del equipo?",
@@ -70,7 +70,7 @@
       "eyebrow": "Quiénes somos",
       "h1": "Una comunidad que crece desde la raíz",
       "p": "Educadores, artistas y ambientalistas que empoderan a la juventud europea para transformar sus comunidades.",
-      "image": "../../assets/img/reaction.jpg"
+      "image": "../../assets/img/2024.02.05-ypz02457-by-yompyz.jpg"
     },
     "seo": {
       "title": "Sobre nosotras · Equipo y misión · Back to the Roots",
@@ -114,6 +114,9 @@
     "learn": {
       "toolkitSub": "Gamificació i educació ambiental",
       "workshopsP": "Oferim tallers d'educació ambiental i expressió artística, adaptats a cada grup i espai.",
+      "eyebrow": "Recursos i tallers",
+      "workshopsTitle": "Aprèn fent",
+      "ctaBtn": "Contacta'ns",
       "workshops": [
         "Compostatge",
         "Agroecologia",
@@ -121,9 +124,6 @@
         "Fermentats",
         "Neteja de residus"
       ],
-      "eyebrow": "Recursos i tallers",
-      "workshopsTitle": "Aprèn fent",
-      "ctaBtn": "Contacta'ns",
       "workshopsTag": "Tallers",
       "toolkitP": "Descarrega el nostre darrer recurs educatiu: un toolkit per portar la gamificació i l'educació ambiental a qualsevol aula o espai a l'aire lliure.",
       "toolkitCta": "Descarrega el toolkit",
@@ -189,6 +189,9 @@
     "learn": {
       "toolkitSub": "Gamification and environmental education",
       "workshopsP": "We offer environmental-education and artistic-expression workshops, tailored to each group and space.",
+      "eyebrow": "Resources and workshops",
+      "workshopsTitle": "Learn by doing",
+      "ctaBtn": "Contact us",
       "workshops": [
         "Composting",
         "Agroecology",
@@ -196,9 +199,6 @@
         "Fermentation",
         "Waste clean-ups"
       ],
-      "eyebrow": "Resources and workshops",
-      "workshopsTitle": "Learn by doing",
-      "ctaBtn": "Contact us",
       "workshopsTag": "Workshops",
       "toolkitP": "Download our latest educational resource: a toolkit for bringing gamification and environmental education to any classroom or outdoor space.",
       "toolkitCta": "Request the toolkit",
